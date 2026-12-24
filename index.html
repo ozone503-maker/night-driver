@@ -7,23 +7,23 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#020617;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:none;user-select:none}
 #wrap{position:fixed;inset:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;z-index:4;text-shadow:0 2px 10px #000}
-.pill{background:linear-gradient(180deg,rgba(15,23,42,.82),rgba(2,6,23,.88));border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:6px 11px;font-weight:900;font-size:12px;letter-spacing:.05em;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#hud{position:absolute;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;z-index:4;text-shadow:0 2px 8px #000}
+.pill{background:linear-gradient(180deg,rgba(15,23,42,.86),rgba(2,6,23,.92));border:1px solid rgba(148,163,184,.30);border-radius:999px;padding:5px 10px;font-weight:900;font-size:11px;letter-spacing:.05em;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #smooth{color:#67e8f9;border-color:rgba(34,211,238,.45)}
 #mode{color:#f8fafc;border-color:rgba(244,114,182,.45)}
 #savage{color:#fbbf24;border-color:rgba(251,191,36,.45)}
-#wallet{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 40px);z-index:4;background:linear-gradient(180deg,rgba(20,16,4,.84),rgba(2,6,23,.90));border:1px solid rgba(251,191,36,.7);color:#fde68a;border-radius:999px;padding:5px 11px;font-weight:900;font-size:12px;letter-spacing:.04em;pointer-events:none;text-shadow:0 2px 8px #000;box-shadow:0 0 14px rgba(251,191,36,.25)}
-#sound{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 40px);z-index:6;border:1px solid rgba(255,255,255,.3);background:rgba(2,6,23,.74);color:#e2e8f0;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(6px)}
-#ruch{position:absolute;left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 74px);pointer-events:none;display:flex;justify-content:center;z-index:4}
-#ruch span{background:linear-gradient(180deg,rgba(2,6,23,.78),rgba(15,23,42,.82));border-left:4px solid #f59e0b;border-top:1px solid rgba(255,255,255,.12);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:700;max-width:520px;text-align:center;backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#wallet{position:absolute;left:10px;top:calc(max(8px,env(safe-area-inset-top)) + 34px);z-index:4;background:linear-gradient(180deg,rgba(20,16,4,.88),rgba(2,6,23,.92));border:1px solid rgba(251,191,36,.7);color:#fde68a;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px;letter-spacing:.04em;pointer-events:none;text-shadow:0 2px 8px #000}
+#sound{position:absolute;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 34px);z-index:6;border:1px solid rgba(255,255,255,.3);background:rgba(2,6,23,.78);color:#e2e8f0;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(6px)}
+#ruch{position:absolute;left:10px;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 64px);pointer-events:none;display:flex;justify-content:center;z-index:4}
+#ruch span{background:linear-gradient(180deg,rgba(2,6,23,.82),rgba(15,23,42,.86));border-left:4px solid #f59e0b;border-top:1px solid rgba(255,255,255,.12);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;max-width:480px;text-align:center;backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.45);line-height:1.25}
 #overlay{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 20px max(28px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(2,6,23,.10) 0%,rgba(2,6,23,.06) 44%,rgba(2,6,23,.82) 74%,rgba(2,6,23,.96) 100%),url("art/rich-hero-poster.webp") center 12%/cover no-repeat}
-#overlay .city-tag{font-size:11px;font-weight:900;letter-spacing:.22em;color:#67e8f9;text-transform:uppercase;background:rgba(2,6,23,.72);border:1px solid rgba(34,211,238,.55);border-radius:999px;padding:4px 12px;margin-bottom:8px;box-shadow:0 0 18px rgba(34,211,238,.35)}
+#overlay .city-tag{font-size:11px;font-weight:900;letter-spacing:.22em;color:#67e8f9;text-transform:uppercase;background:rgba(2,6,23,.74);border:1px solid rgba(34,211,238,.55);border-radius:999px;padding:4px 12px;margin-bottom:8px;box-shadow:0 0 18px rgba(34,211,238,.35)}
 #overlay h1{font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(42px,12vw,74px);line-height:.90;margin:0;text-align:center;letter-spacing:.03em;background:linear-gradient(180deg,#ffffff 0%,#e2e8f0 48%,#94a3b8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.95))}
 #overlay h1 em{background:linear-gradient(180deg,#fde68a 0%,#f59e0b 55%,#ea580c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:normal}
 #overlay p{font-size:14px;font-weight:700;text-align:center;margin:10px 0 16px;text-shadow:0 2px 12px #000;max-width:420px;color:#e2e8f0;line-height:1.35}
 .bigbtn{pointer-events:auto;border:2px solid rgba(254,240,138,.7);border-radius:999px;padding:16px 38px;font-size:20px;font-weight:900;letter-spacing:.07em;background:linear-gradient(135deg,#f59e0b 0%,#ec4899 60%,#06b6d4 100%);color:#fff;box-shadow:0 0 28px rgba(236,72,153,.55),0 10px 28px rgba(0,0,0,.6);cursor:pointer;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .bigbtn:active{transform:scale(.97)}
-#rageBtn{position:absolute;right:10px;bottom:calc(24vh + 12px);z-index:5;border:2px solid #fecaca;background:linear-gradient(180deg,#ef4444 0%,#991b1b 100%);color:#fff;border-radius:18px;padding:12px 14px;font-weight:900;font-size:15px;letter-spacing:.04em;box-shadow:0 0 24px rgba(239,68,68,.75),0 8px 20px rgba(0,0,0,.6);touch-action:none}
+#rageBtn{position:absolute;right:10px;bottom:calc(24vh + 12px);z-index:5;border:2px solid #fecaca;background:linear-gradient(180deg,#ef4444 0%,#991b1b 100%);color:#fff;border-radius:16px;padding:11px 13px;font-weight:900;font-size:14px;letter-spacing:.04em;box-shadow:0 0 20px rgba(239,68,68,.7),0 8px 18px rgba(0,0,0,.6);touch-action:none}
 #rageBtn:active{transform:scale(.96)}
 .hidden{display:none!important}
 </style></head><body><div id="wrap">
@@ -34,7 +34,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <div id="overlay">
   <div class="city-tag">NEON BAY FUTURISTIC SERIES</div>
   <h1>REBELLA<br><em>NIGHT DRIVER</em></h1>
-  <p>Rain-slick futuristic Neon Bay. Black on black Escalade. Drive smooth, smash rivals off the Hyperion Arch, hit ROAD RAGE anytime. Winner keeps the KDU.</p>
+  <p>Rain-slick futuristic Neon Bay. Black on black Escalade. Drive smooth, smash rivals in the rooftop derby, hit ROAD RAGE anytime. Winner keeps the KDU.</p>
   <button class="bigbtn" id="startBtn">TAP TO DRIVE</button>
   <p style="font-size:12px;opacity:.88;margin:10px 0 0">Thumb on top of wheel steers. Big GAS, BRAKE and SHIFT pads on the right.</p>
 </div>
@@ -53,6 +53,7 @@ const CITIES = {
     bridgeName: 'HYPERION ARCH',
     bgBridge: 'art/city-bridge-bg.webp',
     bgFight: 'art/city-fight-bg.webp',
+    bgDerby: 'art/derby-arena-bg.webp',
     neonA: '#ec4899',
     neonB: '#22d3ee',
     neonC: '#f59e0b'
@@ -60,21 +61,30 @@ const CITIES = {
 };
 const CITY = CITIES.neonBay;
 
-/* Pre-rendered glossy WebP asset loader */
+/* Pre-rendered perspective-matched glossy WebP asset loader */
 const ART = {};
 const ART_MANIFEST = {
   bridgeBg: CITY.bgBridge,
   fightBg: CITY.bgFight,
+  derbyBg: CITY.bgDerby,
   escRear: 'art/escalade-rear.webp',
-  escRear3q: 'art/escalade-rear-3q.webp',
   escSide: 'art/escalade-side.webp',
   escTop: 'art/escalade-top.webp',
   ruch: 'art/ruch-instructor.webp',
-  rivalOzone: 'art/rival-ozone.webp',
-  rivalShock: 'art/rival-shockbot.webp',
-  rivalDia: 'art/rival-dia.webp',
-  rivalCyber: 'art/rival-cyber.webp',
-  rivalTank: 'art/rival-tank.webp'
+  rivalOzoneRear: 'art/rival-ozone-rear.webp',
+  rivalShockRear: 'art/rival-shockbot-rear.webp',
+  rivalDiaRear: 'art/rival-dia-rear.webp',
+  rivalCyberRear: 'art/rival-cyber-rear.webp',
+  rivalTankRear: 'art/rival-tank-rear.webp',
+  rivalOzoneTop: 'art/rival-ozone-top.webp',
+  rivalShockTop: 'art/rival-shockbot-top.webp',
+  rivalDiaTop: 'art/rival-dia-top.webp',
+  rivalCyberTop: 'art/rival-cyber-top.webp',
+  rivalShockSide: 'art/rival-shockbot.webp',
+  rivalOzoneSide: 'art/rival-ozone.webp',
+  rivalDiaSide: 'art/rival-dia.webp',
+  rivalCyberSide: 'art/rival-cyber.webp',
+  rivalTankSide: 'art/rival-tank.webp'
 };
 for (const [k, src] of Object.entries(ART_MANIFEST)) {
   const img = new Image();
@@ -84,22 +94,28 @@ for (const [k, src] of Object.entries(ART_MANIFEST)) {
 }
 function artReady(k){ const im = ART[k]; return im && im.complete && im.naturalWidth > 0 ? im : null; }
 
-const DRIVER_CAR_ART = {
-  'OZONE': 'rivalOzone',
-  'DIRTY BLAKK': 'rivalOzone',
-  'GAVIN THE GENERAL': 'rivalOzone',
-  'SHOCKBOT': 'rivalShock',
-  'MONKEY JOCKEY': 'rivalShock',
-  'JEFF STRAIGHT LACE': 'rivalShock',
-  'DIA': 'rivalDia',
-  'IPO': 'rivalDia',
-  'NONNA': 'rivalDia',
-  'RYAN NINJANEER': 'rivalCyber',
-  'JAY FROM SEATTLE': 'rivalCyber',
-  'VIDU': 'rivalCyber',
-  'ERV': 'rivalCyber',
-  'BUFF BRO BOT': 'rivalCyber',
-  'TANK': 'rivalTank'
+/* Perspective-matched vehicle maps (straight rear for highway, strict top-down for derby, 3/4 for street fight) */
+const DRIVER_REAR_ART = {
+  'OZONE': 'rivalOzoneRear', 'DIRTY BLAKK': 'rivalOzoneRear', 'GAVIN THE GENERAL': 'rivalOzoneRear',
+  'SHOCKBOT': 'rivalShockRear', 'MONKEY JOCKEY': 'rivalShockRear', 'JEFF STRAIGHT LACE': 'rivalShockRear',
+  'DIA': 'rivalDiaRear', 'IPO': 'rivalDiaRear', 'NONNA': 'rivalDiaRear',
+  'RYAN NINJANEER': 'rivalCyberRear', 'JAY FROM SEATTLE': 'rivalCyberRear', 'VIDU': 'rivalCyberRear',
+  'ERV': 'rivalCyberRear', 'BUFF BRO BOT': 'rivalCyberRear',
+  'TANK': 'rivalTankRear'
+};
+const DRIVER_TOP_ART = {
+  'OZONE': 'rivalOzoneTop', 'DIRTY BLAKK': 'rivalOzoneTop', 'GAVIN THE GENERAL': 'rivalOzoneTop',
+  'SHOCKBOT': 'rivalShockTop', 'MONKEY JOCKEY': 'rivalShockTop', 'JEFF STRAIGHT LACE': 'rivalShockTop',
+  'DIA': 'rivalDiaTop', 'IPO': 'rivalDiaTop', 'NONNA': 'rivalDiaTop',
+  'RYAN NINJANEER': 'rivalCyberTop', 'JAY FROM SEATTLE': 'rivalCyberTop', 'VIDU': 'rivalCyberTop',
+  'ERV': 'rivalCyberTop', 'BUFF BRO BOT': 'rivalCyberTop', 'TANK': 'rivalOzoneTop'
+};
+const DRIVER_FIGHT_CAR = {
+  'OZONE': 'rivalOzoneSide', 'DIRTY BLAKK': 'rivalOzoneSide', 'GAVIN THE GENERAL': 'rivalOzoneSide',
+  'SHOCKBOT': 'rivalShockSide', 'MONKEY JOCKEY': 'rivalShockSide', 'JEFF STRAIGHT LACE': 'rivalShockSide',
+  'DIA': 'rivalDiaSide', 'IPO': 'rivalDiaSide', 'NONNA': 'rivalDiaSide',
+  'RYAN NINJANEER': 'rivalCyberSide', 'JAY FROM SEATTLE': 'rivalCyberSide', 'VIDU': 'rivalCyberSide',
+  'ERV': 'rivalCyberSide', 'BUFF BRO BOT': 'rivalCyberSide', 'TANK': 'rivalTankSide'
 };
 
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
@@ -112,6 +128,23 @@ function resize(){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 addEventListener('resize', resize); resize();
+
+/* Offscreen wet-asphalt procedural grain pattern (created once for 60fps real tarmac texture) */
+let tarmacPat = null;
+(function buildTarmacPattern(){
+  const tc = document.createElement('canvas');
+  tc.width = 128; tc.height = 128;
+  const tctx = tc.getContext('2d');
+  tctx.fillStyle = '#0c111d';
+  tctx.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 1600; i++) {
+    const x = (i * 73) % 128, y = (i * 137) % 128;
+    const v = 10 + ((i * 29) % 24);
+    tctx.fillStyle = i % 17 === 0 ? 'rgba(148,163,184,.14)' : 'rgb(' + v + ',' + (v + 3) + ',' + (v + 10) + ')';
+    tctx.fillRect(x, y, 2, 2);
+  }
+  tarmacPat = ctx.createPattern(tc, 'repeat');
+})();
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -141,7 +174,7 @@ function ruch(text, speak = false){
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = .82; u.pitch = .68;
+      u.lang = 'en-US'; u.rate = .84; u.pitch = .68;
       const v = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang) && /david|google us|male/i.test(v.name))
         || speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang));
       if (v) u.voice = v;
@@ -156,30 +189,30 @@ $('sound').onclick = e => {
   if (!sound && window.speechSynthesis) speechSynthesis.cancel();
 };
 
-const S = { mode: 'title', time: 0, smooth: 0, savage: 0, kdu: 0, kduLooted: 0, walletPulse: 0, shake: 0, flash: 0, armor: 100, runOffs: 0 };
+const S = { mode: 'title', time: 0, smooth: 0, savage: 0, kdu: 0, kduLooted: 0, walletPulse: 0, shake: 0, flash: 0, armor: 100, runOffs: 0, hitstop: 0 };
 let lootAnim = null;
 const P = { x: 0, vx: 0, steer: 0, targetSteer: 0, wheel: 0, gear: 1, speed: 0, rpm: .18, lean: 0, gas: 0, gasTarget: 0, brake: 0, brakeTarget: 0 };
-const GEAR_TOP = [0, .62, .92, 1.18, 1.42, 1.68]; // mph caps ~52, 77, 99, 119, 141
-let traffic = [], pickups = [], rain = [], sparks = [], floaters = [], smoke = [], spray = [];
+const GEAR_TOP = [0, .62, .92, 1.18, 1.42, 1.68];
+let traffic = [], pickups = [], rain = [], sparks = [], floaters = [], smoke = [], spray = [], skids = [];
 let collected = 0, combo = 1, cleanT = 0, shiftPromptT = 0, shiftCooldown = 0;
 
 /* BROBOTSvsHUMANSvsALIENS roster drivers. Rich Chocolate Nuts is the player, never an opponent. */
 const ROSTER = [
-  { name: 'OZONE', full: 'Ozone, Jessie himself', short: 'OZONE', hue: 265, skin: '#c98a5e', outfit: '#312e81', accent: '#f59e0b', hp: 105, dmg: 12, atk: 1.45, tag: 'topknot', move: 'GALACTIVISM', car: 'PURPLE LOWRIDER' },
-  { name: 'RYAN NINJANEER', full: 'Ryan the Ninjaneer', short: 'RYAN', hue: 205, skin: '#e8b48c', outfit: '#0f766e', accent: '#7dd3fc', hp: 100, dmg: 11, atk: 1.35, tag: 'ninja', move: 'FISHING POLE BEATDOWN', car: 'TEAL CYBER COUPE' },
-  { name: 'JEFF STRAIGHT LACE', full: 'Jeff Straight Lace', short: 'JEFF', hue: 0, skin: '#d9a066', outfit: '#fef3c7', accent: '#dc2626', hp: 95, dmg: 10, atk: 1.5, tag: 'fez', move: 'STRAIGHT LACE', car: 'GOLD GARDEN CRUISER' },
-  { name: 'GAVIN THE GENERAL', full: 'Gavin the General', short: 'GAVIN', hue: 220, skin: '#e0aa7e', outfit: '#1e3a8a', accent: '#fbbf24', hp: 110, dmg: 12, atk: 1.4, tag: 'general', move: 'BROADCAST BLAST', car: 'COMMAND MUSCLE' },
-  { name: 'JAY FROM SEATTLE', full: 'Jay from Seattle', short: 'JAY', hue: 160, skin: '#c98a5e', outfit: '#065f46', accent: '#a7f3d0', hp: 95, dmg: 10, atk: 1.3, tag: 'cap', move: 'RAIN RUNNER SLIDE', car: 'EMERALD RAIN RUNNER' },
-  { name: 'DIA', full: 'Dia, BroBots best friend', short: 'DIA', hue: 330, skin: '#b97a56', outfit: '#831843', accent: '#f9a8d4', hp: 100, dmg: 13, atk: 1.15, tag: 'dia', move: 'SARAH CONNOR SWING', car: 'PINK NIGHT COUPE' },
-  { name: 'VIDU', full: 'Vidu from Eden Nova', short: 'VIDU', hue: 95, skin: '#8a5a3b', outfit: '#365314', accent: '#bef264', hp: 90, dmg: 10, atk: 1.45, tag: 'leaf', move: 'EDEN NOVA ROOT KICK', car: 'EMERALD STREET RUNNER' },
-  { name: 'DIRTY BLAKK', full: 'Dirty Blakk, Gabe Rogers', short: 'DIRTY BLAKK', hue: 45, skin: '#7c4a2d', outfit: '#111827', accent: '#38bdf8', hp: 105, dmg: 14, atk: 1.25, tag: 'electric', move: 'FLIP THE KUDOKEN', car: 'MIDNIGHT ELECTRIC' },
-  { name: 'IPO', full: 'Ipo herself', short: 'IPO', hue: 320, skin: '#f9a8d4', outfit: '#ffffff', accent: '#ec4899', hp: 90, dmg: 9, atk: 1.05, tag: 'ipo', move: 'FRUIT EXPERT FLURRY', car: 'PINK FRUIT MOBILE', robot: false },
-  { name: 'ERV', full: 'Erv the cane toad scientist', short: 'ERV', hue: 120, skin: '#65a30d', outfit: '#f8fafc', accent: '#111827', hp: 85, dmg: 9, atk: 1.5, tag: 'erv', move: 'THORNY TOAD SPLASH', car: 'EMERALD LAB COUPE' },
-  { name: 'SHOCKBOT', full: 'ShockBot', short: 'SHOCKBOT', hue: 48, skin: '#d4af37', outfit: '#0ea5e9', accent: '#111827', hp: 115, dmg: 13, atk: 1.3, tag: 'shock', move: 'SONIC CHECK', car: 'GOLD FUNK MACHINE', robot: true },
-  { name: 'NONNA', full: 'Spaghetti Nonna', short: 'NONNA', hue: 350, skin: '#c0c7d1', outfit: '#7f1d1d', accent: '#ef4444', hp: 120, dmg: 14, atk: 1.55, tag: 'nonna', move: 'SPAGHETTI SMASH', car: 'MAGENTA PASTA COUPE', robot: true },
-  { name: 'BUFF BRO BOT', full: 'Buff Bro Bot', short: 'BUFF BRO', hue: 200, skin: '#94a3b8', outfit: '#1d4ed8', accent: '#fbbf24', hp: 130, dmg: 15, atk: 1.6, tag: 'buff', move: 'GYM BRO SLAM', car: 'TEAL MUSCLE MACHINE', robot: true },
-  { name: 'MONKEY JOCKEY', full: 'Monkey Jockey', short: 'MONKEY', hue: 28, skin: '#a16207', outfit: '#dc2626', accent: '#fde68a', hp: 85, dmg: 10, atk: .95, tag: 'monkey', move: 'RESCUE DOG DASH', car: 'GOLD TURBO RACER' },
-  { name: 'TANK', full: 'Tank, the final boss', short: 'TANK', hue: 35, skin: '#78716c', outfit: '#44403c', accent: '#facc15', hp: 170, dmg: 18, atk: 1.7, tag: 'tank', move: 'SPACE FACTORY CRUSH', car: 'ARMORED MONSTER TRUCK', robot: true, final: true }
+  { name: 'OZONE', full: 'Ozone, Jessie himself', short: 'OZONE', hue: 265, hp: 105, dmg: 12, atk: 1.15, tag: 'topknot', move: 'GALACTIVISM', car: 'PURPLE LOWRIDER' },
+  { name: 'RYAN NINJANEER', full: 'Ryan the Ninjaneer', short: 'RYAN', hue: 205, hp: 100, dmg: 11, atk: 1.10, tag: 'ninja', move: 'FISHING POLE BEATDOWN', car: 'TEAL CYBER COUPE' },
+  { name: 'JEFF STRAIGHT LACE', full: 'Jeff Straight Lace', short: 'JEFF', hue: 0, hp: 95, dmg: 10, atk: 1.20, tag: 'fez', move: 'STRAIGHT LACE', car: 'GOLD GARDEN CRUISER' },
+  { name: 'GAVIN THE GENERAL', full: 'Gavin the General', short: 'GAVIN', hue: 220, hp: 110, dmg: 12, atk: 1.15, tag: 'general', move: 'BROADCAST BLAST', car: 'COMMAND MUSCLE' },
+  { name: 'JAY FROM SEATTLE', full: 'Jay from Seattle', short: 'JAY', hue: 160, hp: 95, dmg: 10, atk: 1.08, tag: 'cap', move: 'RAIN RUNNER SLIDE', car: 'EMERALD RAIN RUNNER' },
+  { name: 'DIA', full: 'Dia, BroBots best friend', short: 'DIA', hue: 330, hp: 100, dmg: 13, atk: 1.00, tag: 'dia', move: 'SARAH CONNOR SWING', car: 'PINK NIGHT COUPE' },
+  { name: 'VIDU', full: 'Vidu from Eden Nova', short: 'VIDU', hue: 95, hp: 90, dmg: 10, atk: 1.15, tag: 'leaf', move: 'EDEN NOVA ROOT KICK', car: 'EMERALD STREET RUNNER' },
+  { name: 'DIRTY BLAKK', full: 'Dirty Blakk, Gabe Rogers', short: 'DIRTY BLAKK', hue: 45, hp: 105, dmg: 14, atk: 1.05, tag: 'electric', move: 'FLIP THE KUDOKEN', car: 'MIDNIGHT ELECTRIC' },
+  { name: 'IPO', full: 'Ipo herself', short: 'IPO', hue: 320, hp: 90, dmg: 9, atk: .95, tag: 'ipo', move: 'FRUIT EXPERT FLURRY', car: 'PINK FRUIT MOBILE', robot: false },
+  { name: 'ERV', full: 'Erv the cane toad scientist', short: 'ERV', hue: 120, hp: 85, dmg: 9, atk: 1.20, tag: 'erv', move: 'THORNY TOAD SPLASH', car: 'EMERALD LAB COUPE' },
+  { name: 'SHOCKBOT', full: 'ShockBot', short: 'SHOCKBOT', hue: 48, hp: 110, dmg: 13, atk: 1.08, tag: 'shock', move: 'SONIC CHECK', car: 'GOLD FUNK MACHINE', robot: true },
+  { name: 'NONNA', full: 'Spaghetti Nonna', short: 'NONNA', hue: 350, hp: 115, dmg: 14, atk: 1.20, tag: 'nonna', move: 'SPAGHETTI SMASH', car: 'MAGENTA PASTA COUPE', robot: true },
+  { name: 'BUFF BRO BOT', full: 'Buff Bro Bot', short: 'BUFF BRO', hue: 200, hp: 120, dmg: 15, atk: 1.25, tag: 'buff', move: 'GYM BRO SLAM', car: 'TEAL MUSCLE MACHINE', robot: true },
+  { name: 'MONKEY JOCKEY', full: 'Monkey Jockey', short: 'MONKEY', hue: 28, hp: 85, dmg: 10, atk: .90, tag: 'monkey', move: 'RESCUE DOG DASH', car: 'GOLD TURBO RACER' },
+  { name: 'TANK', full: 'Tank, the final boss', short: 'TANK', hue: 35, hp: 150, dmg: 17, atk: 1.28, tag: 'tank', move: 'SPACE FACTORY CRUSH', car: 'ARMORED MONSTER TRUCK', robot: true, final: true }
 ];
 
 /* Real side-profile fighter art from #sprite-data */
@@ -212,7 +245,7 @@ function ensureSprite(fk, pk){
 }
 function preloadFighter(fk){
   const data = parseSpriteData(); if (!data[fk]) return;
-  Object.keys(data[fk]).forEach((pk, i) => setTimeout(() => ensureSprite(fk, pk), i * 50));
+  Object.keys(data[fk]).forEach((pk, i) => setTimeout(() => ensureSprite(fk, pk), i * 45));
 }
 function spriteReady(fk, pk){
   const s = ensureSprite(fk, pk);
@@ -225,8 +258,11 @@ function drawSprite(fk, pk, x, ground, targetH, flip, alpha){
   ctx.globalAlpha = alpha == null ? 1 : alpha;
   ctx.translate(x, ground);
   if (flip) ctx.scale(-1, 1);
-  ctx.fillStyle = 'rgba(0,0,0,.55)';
-  ctx.beginPath(); ctx.ellipse(0, 4, w * .36, 10, 0, 0, 7); ctx.fill();
+  /* Deep grounded boot contact shadow */
+  const sg = ctx.createRadialGradient(0, 3, 2, 0, 3, w * .42);
+  sg.addColorStop(0, 'rgba(0,0,0,.85)'); sg.addColorStop(.55, 'rgba(0,0,0,.45)'); sg.addColorStop(1, 'transparent');
+  ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.ellipse(0, 3, w * .42, 12, 0, 0, 7); ctx.fill();
   ctx.drawImage(s.img, -w / 2, -h, w, h);
   ctx.restore();
   return true;
@@ -235,9 +271,9 @@ function drawSpriteReflection(fk, pk, x, ground, targetH, flip){
   const s = spriteReady(fk, pk) || spriteReady(fk, 'stance'); if (!s) return false;
   const scale = targetH / 440, w = s.w * scale, h = s.h * scale;
   ctx.save();
-  ctx.globalAlpha = .24;
+  ctx.globalAlpha = .22;
   ctx.translate(x, ground + 6);
-  ctx.scale(flip ? -1 : 1, -.52);
+  ctx.scale(flip ? -1 : 1, -.46);
   ctx.drawImage(s.img, -w / 2, -h, w, h);
   ctx.restore();
   return true;
@@ -263,10 +299,10 @@ ROSTER.forEach(d => { d.kduStart = KDU_START[d.name] || 250; d.kdu = d.kduStart;
 
 function spawnTraffic(z){
   z = z ?? rand(900, 1500);
-  let lane = rand(-.78, .78);
+  let lane = rand(-.74, .74);
   for (let tries = 0; tries < 12; tries++) {
-    const cand = [-.70, -.35, 0, .35, .70][Math.floor(Math.random() * 5)] + rand(-.06, .06);
-    if (!traffic.some(c => c.state === 'normal' && Math.abs(c.z - z) < 360 && Math.abs(c.lane - cand) < .55)) {
+    const cand = [-.64, -.28, .28, .64][Math.floor(Math.random() * 4)] + rand(-.05, .05);
+    if (!traffic.some(c => c.state === 'normal' && Math.abs(c.z - z) < 380 && Math.abs(c.lane - cand) < .52)) {
       lane = cand; break;
     }
     lane = cand;
@@ -274,13 +310,13 @@ function spawnTraffic(z){
   const driver = nextDriver();
   const maxHp = driver.name === 'TANK' ? 170 : driver.name === 'BUFF BRO BOT' ? 125 : 100;
   traffic.push({
-    z, lane, laneT: lane, speed: rand(.68, 1.22), wob: rand(0, 9), changeT: rand(1.2, 4),
+    z, lane, laneT: lane, speed: rand(.68, 1.20), wob: rand(0, 9), changeT: rand(1.4, 4.2),
     hue: driver.hue, driver, passed: false, hp: maxHp, maxHp, state: 'normal',
     spin: 0, spinV: 0, offDir: 1, offT: 0, hitCd: 0, angerCd: 0, smashed: 0, pushV: 0, smokeT: 0
   });
 }
 function spawnPickup(z){
-  pickups.push({ z: z ?? rand(200, 850), lane: rand(-.7, .7), type: Math.random() < .55 ? 'jar' : 'kud', spin: rand(0, 9) });
+  pickups.push({ z: z ?? rand(200, 850), lane: rand(-.66, .66), type: Math.random() < .55 ? 'jar' : 'kud', spin: rand(0, 9) });
 }
 function resetDrive(){
   traffic = []; pickups = []; smoke = []; spray = []; S.armor = 100;
@@ -289,39 +325,53 @@ function resetDrive(){
   collected = 0; combo = 1;
   P.x = 0; P.vx = 0; P.gear = 1; P.speed = 0; P.gas = 0; P.gasTarget = 0; P.brake = 0; P.brakeTarget = 0;
 }
-for (let i = 0; i < 140; i++) rain.push({ x: Math.random(), y: Math.random(), s: rand(.55, 1.45) });
+for (let i = 0; i < 150; i++) rain.push({ x: Math.random(), y: Math.random(), s: rand(.6, 1.5) });
 
-/* Derby */
+/* Derby: Escalade vs Everybody on rain-slick rooftop arena */
 const D = { x: 0, y: 0, angle: -Math.PI / 2, vx: 0, vy: 0, armor: 100, rivals: [], endT: 0, done: false };
+function arenaBounds(){
+  const L = layout();
+  return { left: 26, right: W - 26, top: 136, bottom: L.dashTop - 16 };
+}
 function resetDerby(){
-  D.x = W * .42; D.y = H * .56; D.angle = -Math.PI / 2; D.vx = 0; D.vy = 0;
-  D.armor = Math.max(45, S.armor); D.endT = 0; D.done = false; P.gear = Math.max(2, P.gear);
+  const B = arenaBounds();
+  D.x = W * .5; D.y = B.bottom - 65; D.angle = -Math.PI / 2; D.vx = 0; D.vy = 0;
+  D.armor = Math.max(55, S.armor); D.endT = 0; D.done = false; P.gear = Math.max(2, P.gear);
+  skids = [];
   D.rivals = [];
   const crew = [driverByName('SHOCKBOT'), driverByName('NONNA'), driverByName('BUFF BRO BOT'), driverByName('MONKEY JOCKEY')];
+  const spawns = [[.24, .22], [.76, .22], [.26, .48], [.74, .48]];
   for (let i = 0; i < 4; i++) {
     const driver = crew[i];
-    D.rivals.push({ x: rand(W * .16, W * .84), y: rand(H * .18, H * .42), angle: rand(0, 6.28), vx: 0, vy: 0, hp: 3, maxHp: 3, hue: driver.hue, driver, t: rand(0, 9), hitCd: 0, state: 'normal', spinV: 0, offT: 0, smokeT: 0 });
+    const sx = lerp(B.left + 32, B.right - 32, spawns[i][0]);
+    const sy = lerp(B.top + 32, B.bottom - 90, spawns[i][1]);
+    D.rivals.push({ x: sx, y: sy, angle: rand(0, 6.28), vx: 0, vy: 0, hp: 3, maxHp: 3, hue: driver.hue, driver, t: rand(0, 9), hitCd: 0, state: 'normal', spinV: 0, offT: 0, smokeT: 0 });
   }
-  ruch('Escalade versus everybody, darlin. ShockBot, Nonna, Buff Bro and Monkey Jockey. Hold GAS, ram em, or hit ROAD RAGE and step out.', true);
+  ruch('Rooftop Demo Derby, darlin! Hold GAS and ram all 4 rivals into scrap, or hit ROAD RAGE to fight!', true);
 }
 
-/* Fight */
+/* Fast-Paced 6-Button Road Rage Fight (10-20s intense bouts!) */
 const F = {
-  richX: .30, foeX: .72, richHp: 380, richMax: 380, foeHp: 380, foeMax: 380,
-  richAnim: 0, foeAnim: 0, foeKind: 'punch', block: false, foeT: 2.2, hitCd: 0, foeBlockT: 0, over: false,
-  richPose: 'stance', foePose: 'stance', richPoseT: 0, foePoseT: 0, richCombo: 0, foeCombo: 0,
-  richDownT: 0, foeDownT: 0, foe: driverByName('TANK'), returnMode: null, final: false, atRisk: 0, paidRisk: false
+  richX: .30, foeX: .70, richHp: 220, richMax: 220, foeHp: 190, foeMax: 190,
+  richAnim: 0, foeAnim: 0, foeKind: 'punch', block: false, dodgeT: 0, counterT: 0,
+  special: 30, specialFlash: 0, foeT: 1.5, hitCd: 0, foeBlockT: 0, foeStunT: 0, over: false,
+  richPose: 'stance', foePose: 'stance', richPoseT: 0, foePoseT: 0,
+  richCombo: 0, comboResetT: 0, foeCombo: 0, richDownT: 0, foeDownT: 0,
+  foe: driverByName('TANK'), returnMode: null, final: false, atRisk: 0, paidRisk: false, startTime: 0
 };
 function resetFight(driver, returnMode){
   const foe = driver || driverByName('TANK');
+  const foeMax = foe.final ? 440 : Math.round(foe.hp * 3.1);
   Object.assign(F, {
-    richX: .30, foeX: .72, richHp: 380, richMax: 380, foeHp: Math.round(foe.hp * 3.8), foeMax: Math.round(foe.hp * 3.8),
-    richAnim: 0, foeAnim: 0, foeKind: 'punch', block: false, foeT: 2.2, hitCd: 0, foeBlockT: 0, over: false,
-    richPose: 'walk', foePose: 'walk', richPoseT: .45, foePoseT: .45, richCombo: 0, foeCombo: 0,
-    richDownT: 0, foeDownT: 0, foe, returnMode: returnMode || null, final: !!foe.final && !returnMode,
-    atRisk: Math.ceil(S.kdu * .25), paidRisk: false
+    richX: .30, foeX: .70, richHp: 280, richMax: 280, foeHp: foeMax, foeMax,
+    richAnim: 0, foeAnim: 0, foeKind: 'punch', block: false, dodgeT: 0, counterT: 0,
+    special: 35, specialFlash: 0, foeT: 1.4, hitCd: 0, foeBlockT: 0, foeStunT: 0, over: false,
+    richPose: 'walk', foePose: 'walk', richPoseT: .35, foePoseT: .35,
+    richCombo: 0, comboResetT: 0, foeCombo: 0, richDownT: 0, foeDownT: 0,
+    foe, returnMode: returnMode || null, final: !!foe.final && !returnMode,
+    atRisk: Math.ceil(S.kdu * .25), paidRisk: false, startTime: S.time
   });
-  ruch('Road rage, darlin. That is ' + foe.full + ', holdin ' + foe.kdu + ' KDU. Beat em and it is yours.' + (F.atRisk ? ' You got ' + F.atRisk + ' KDU at risk if you go down.' : '') + ' Watch for the ' + foe.move + '.', true);
+  ruch('Road rage vs ' + foe.short + ' (' + foe.kdu + ' KDU)! Chain JAB, KICK, HEAVY to break guard, DODGE to counter, fire SPECIAL!', true);
 }
 function startFight(driver, returnMode){
   preloadFighter('rich');
@@ -331,8 +381,8 @@ function startFight(driver, returnMode){
   $('rageBtn').classList.add('hidden');
   resetFight(driver, returnMode);
   S.shake = Math.max(S.shake, 8);
-  beep(196, .18, 'square', .09);
-  setTimeout(() => beep(147, .22, 'square', .09), 130);
+  beep(196, .16, 'square', .09);
+  setTimeout(() => beep(147, .20, 'square', .09), 120);
 }
 function nearestDriver(){
   if (S.mode === 'drive' && traffic.length) return [...traffic].sort((a, b) => a.z - b.z)[0].driver;
@@ -362,21 +412,21 @@ function triggerRandomRage(){
 $('rageBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); roadRage(); });
 
 function setMode(m){
-  S.mode = m;
-  $('mode').textContent = m === 'drive' ? 'NIGHT DRIVE' : m === 'derby' ? 'VS EVERYBODY' : m === 'fight' ? 'CHOCOLATE NUTS' : 'REBELLA';
+  S.mode = m; floaters = [];
+  $('mode').textContent = m === 'drive' ? 'NIGHT DRIVE' : m === 'derby' ? 'DEMO DERBY' : m === 'fight' ? 'ROAD RAGE' : 'REBELLA';
   $('rageBtn').classList.toggle('hidden', !(m === 'drive' || m === 'derby'));
   if (m === 'derby') resetDerby();
   if (m === 'fight') resetFight(driverByName('TANK'), null);
 }
-function pushFloater(x, y, text, color, t = 1.35){
-  let fy = y ?? H * .46;
+function pushFloater(x, y, text, color, t = 1.25){
+  let fy = y ?? H * .44;
   while (floaters.some(f => Math.abs(f.y - fy) < 26)) fy -= 28;
-  floaters.push({ x: clamp(x ?? W / 2, 74, W - 74), y: Math.max(125, fy), text, t, color });
+  floaters.push({ x: clamp(x ?? W / 2, 74, W - 74), y: Math.max(118, fy), text, t, color });
   if (floaters.length > 3) floaters.shift();
 }
 function addScore(kind, n, x, y, label){
   if (kind === 'smooth') S.smooth = Math.max(0, S.smooth + n); else S.savage += n;
-  if (label) pushFloater(x, y, label, kind === 'smooth' ? '#67e8f9' : '#fbbf24', 1.35);
+  if (label) pushFloater(x, y, label, kind === 'smooth' ? '#67e8f9' : '#fbbf24', 1.25);
   updateHud();
 }
 function updateHud(){
@@ -389,7 +439,7 @@ function awardKdu(driver, amount, x, y, label){
   const paid = Math.max(0, Math.min(Math.round(amount), Math.round(driver.kdu)));
   if (paid <= 0) return 0;
   driver.kdu -= paid; S.kdu += paid; S.kduLooted += paid; S.walletPulse = .45;
-  floaters.push({ x: x ?? W / 2, y: y ?? H * .42, text: (label || 'KDU SPILL') + ' +' + paid + ' KDU', t: 1.7, color: '#fde68a' });
+  pushFloater(x ?? W / 2, y ?? H * .40, (label || 'KDU SPILL') + ' +' + paid + ' KDU', '#fde68a', 1.6);
   updateHud();
   return paid;
 }
@@ -427,17 +477,17 @@ function smashTrafficCar(c, opts = {}){
   if (c.hitCd > 0 && !opts.force) return { hit: false, cooldown: true };
   const pr = project(c.lane, Math.max(18, c.z));
   const closing = opts.closing ?? clamp(P.speed - c.speed * .45, 0, 1.1);
-  const damage = opts.damage ?? Math.round(24 + closing * 58 + Math.abs(P.vx) * 10);
-  c.hitCd = .75; c.smashed++; c.hp = Math.max(0, c.hp - damage);
+  const damage = opts.damage ?? Math.round(28 + closing * 62 + Math.abs(P.vx) * 12);
+  c.hitCd = .70; c.smashed++; c.hp = Math.max(0, c.hp - damage);
   const dir = c.lane >= P.x ? 1 : -1;
   c.pushV = dir * (.55 + closing * .75);
   c.laneT = clamp(c.lane + dir * (.34 + closing * .34), -1.18, 1.18);
   c.speed = clamp(c.speed - .08, .16, .72);
-  P.speed *= damage > 62 ? .82 : .90;
+  P.speed *= damage > 62 ? .84 : .92;
   damageArmor(damage > 62 ? 5 : 3); combo = 1;
-  S.shake = Math.max(S.shake, damage > 62 ? 13 : 9);
-  burst(pr.x, pr.y, '#fbbf24', damage > 62 ? 30 : 20);
-  burst(pr.x, pr.y, '#e2e8f0', 12);
+  S.shake = Math.max(S.shake, damage > 62 ? 12 : 8);
+  burst(pr.x, pr.y, '#fbbf24', damage > 62 ? 28 : 18);
+  burst(pr.x, pr.y, '#e2e8f0', 10);
   beep(76, .2, 'square', .1);
   addScore('savage', damage > 62 ? 150 : 90, pr.x, Math.max(130, pr.y - 64), (damage > 62 ? 'BIG SMASH ' : 'SMASH ') + c.driver.short + ' +' + (damage > 62 ? 150 : 90));
   let paid = 0, runOff = false, fight = false;
@@ -452,24 +502,28 @@ function smashTrafficCar(c, opts = {}){
   return { hit: true, damage, hp: c.hp, runOff, paid, fight, armor: S.armor };
 }
 
-/* LOCKED INPUTS: Thumb on top of wheel, other thumb gas/brake/shift. No arrow buttons anywhere. */
+/* LOCKED DRIVING CONTROLS + 6-BUTTON ARCADE FIGHT PAD */
 const pointers = new Map();
 let wheelPointer = null, shiftStart = null, fightBlockPointer = null, gasPointer = null, brakePointer = null;
 const keys = {};
 addEventListener('keydown', e => {
-  keys[e.key.toLowerCase()] = true;
-  if (e.key === 'e' || e.key === 'E') shift(1);
-  if (e.key === 'q' || e.key === 'Q') shift(-1);
-  if (e.key === 'r' || e.key === 'R') roadRage();
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (k === 'e') shift(1);
+  if (k === 'q') shift(-1);
+  if (k === 'r') roadRage();
   if (S.mode === 'fight') {
-    if (e.key === 'j') fightHit('punch');
-    if (e.key === 'k') fightHit('kick');
-    if (e.key === 'l') F.block = true;
+    if (k === 'j') fightHit('jab');
+    if (k === 'u') fightHit('heavy');
+    if (k === 'k') fightHit('kick');
+    if (k === 'l') F.block = true;
+    if (k === 'o') fightDodge();
+    if (k === ' ') fightHit('special');
   }
 });
 addEventListener('keyup', e => {
   keys[e.key.toLowerCase()] = false;
-  if (e.key === 'l') F.block = false;
+  if (e.key.toLowerCase() === 'l') F.block = false;
 });
 function layout(){
   const dashH = clamp(H * .235, 148, 196), dashTop = H - dashH;
@@ -483,6 +537,23 @@ function layout(){
     brakeX: rx, brakeW: rw * .40, gasX: rx + rw * .44, gasW: rw * .56
   };
 }
+function fightPadLayout(){
+  const padTop = H * .755, padBot = H - 10, totalH = padBot - padTop;
+  const gap = 8, rowH = (totalH - gap) / 2;
+  const colW = (W - 24 - gap * 2) / 3;
+  return {
+    padTop, rowH, colW, gap,
+    btns: [
+      { id: 'jab', label: 'JAB', sub: 'FAST', x: 12, y: padTop, w: colW, h: rowH, c1: '#f59e0b', c2: '#b45309' },
+      { id: 'heavy', label: 'HEAVY', sub: 'BREAK', x: 12 + colW + gap, y: padTop, w: colW, h: rowH, c1: '#ea580c', c2: '#9a3412' },
+      { id: 'kick', label: 'KICK', sub: 'RANGE', x: 12 + (colW + gap) * 2, y: padTop, w: colW, h: rowH, c1: '#e11d48', c2: '#881337' },
+      { id: 'block', label: 'BLOCK', sub: 'HOLD', x: 12, y: padTop + rowH + gap, w: colW, h: rowH, c1: '#2563eb', c2: '#1e3a8a' },
+      { id: 'dodge', label: 'DODGE', sub: 'COUNTER', x: 12 + colW + gap, y: padTop + rowH + gap, w: colW, h: rowH, c1: '#0891b2', c2: '#155e75' },
+      { id: 'special', label: 'SPECIAL', sub: 'CRUSH', x: 12 + (colW + gap) * 2, y: padTop + rowH + gap, w: colW, h: rowH, c1: '#a855f7', c2: '#581c87' }
+    ]
+  };
+}
+
 function shift(dir, auto){
   if (S.mode !== 'drive' && S.mode !== 'derby') return;
   if (shiftCooldown > 0) return;
@@ -491,56 +562,121 @@ function shift(dir, auto){
   if (P.gear === old) return;
   shiftCooldown = .28; S.flash = .25;
   beep(dir > 0 ? 520 : 340, .07, 'triangle', .06);
-  if (auto) { floaters.push({ x: W * .7, y: H * .55, text: 'AUTO SHIFT ' + P.gear, t: .8, color: '#a5f3fc' }); }
-  else if (dir > 0 && P.rpm > .45 && P.rpm < 1.05) { addScore('smooth', 50, W * .7, H * .55, 'CLEAN SHIFT +50'); ruch('Now that is a shift, darlin. Smooth as sweet tea.'); }
-  else if (dir < 0 && !auto) { addScore('smooth', 15, W * .7, H * .55, 'DOWNSHIFT +15'); ruch('Good. Let that big motor do the brakin.'); }
+  if (auto) { pushFloater(W * .68, H * .52, 'AUTO SHIFT ' + P.gear, '#a5f3fc', .75); }
+  else if (dir > 0 && P.rpm > .45 && P.rpm < 1.05) { addScore('smooth', 50, W * .68, H * .52, 'CLEAN SHIFT +50'); ruch('Now that is a shift, darlin. Smooth as sweet tea.'); }
+  else if (dir < 0 && !auto) { addScore('smooth', 15, W * .68, H * .52, 'DOWNSHIFT +15'); ruch('Good. Let that big motor do the brakin.'); }
   else ruch('Shifted. She forgives ya, partner. Keep rollin.');
 }
+
+function fightDodge(){
+  if (S.mode !== 'fight' || F.over || F.richDownT > 0 || F.dodgeT > .1) return;
+  F.dodgeT = .44;
+  F.counterT = 1.15;
+  F.richX = clamp(F.richX - .07, .22, .44);
+  F.richPose = 'walk'; F.richPoseT = .35;
+  beep(620, .08, 'sine', .06);
+  pushFloater(W * F.richX, H * .38, 'SLIP! COUNTER UP', '#67e8f9', .9);
+}
+
 function fightHit(kind){
-  if (S.mode !== 'fight' || F.over || F.hitCd > 0 || F.richDownT > 0) return;
-  F.hitCd = kind === 'punch' ? .48 : .68;
-  F.richAnim = kind === 'punch' ? .28 : .36;
-  F.richCombo++;
-  F.richPose = kind === 'punch' ? (F.richCombo % 2 ? 'jab' : 'hook') : (F.richCombo % 2 ? 'kick' : 'rkick');
-  F.richPoseT = .34;
+  if (S.mode !== 'fight' || F.over || F.richDownT > 0) return;
+  if (kind === 'punch') kind = 'jab';
+  if (kind === 'special') {
+    if (F.special < 100) {
+      beep(190, .06, 'sawtooth', .04);
+      pushFloater(W * F.richX, H * .42, 'SPECIAL ' + Math.round(F.special) + '%', '#e9d5ff', .8);
+      return;
+    }
+    F.special = 0;
+    F.specialFlash = .55;
+    F.hitCd = .38;
+    F.richAnim = .45;
+    F.richPose = 'hook'; F.richPoseT = .48;
+    F.richX = clamp(F.foeX - .18, .28, .60);
+    const dmg = Math.round(64 + Math.min(18, F.richCombo * 3));
+    F.foeHp = Math.max(0, F.foeHp - dmg);
+    F.foeStunT = .85;
+    F.foePose = F.foeHp <= 0 ? 'down' : 'hit';
+    F.foePoseT = F.foeHp <= 0 ? 2.2 : .65;
+    if (F.foeHp <= 0) F.foeDownT = 2.2;
+    F.foeX = clamp(F.foeX + .10, .58, .86);
+    S.hitstop = .12;
+    S.shake = 14;
+    burst(W * F.foeX, H * .48, '#fde047', 34);
+    burst(W * F.foeX, H * .48, '#ec4899', 22);
+    beep(95, .26, 'sawtooth', .12);
+    setTimeout(() => beep(140, .18, 'square', .09), 90);
+    addScore('savage', 120, W * F.foeX, H * .34, 'CHOCOLATE CRUSH -' + dmg);
+    ruch('BOOM! Chocolate Crush right through their guard, darlin!', true);
+    if (F.foeHp <= 0) win();
+    return;
+  }
+  if (F.hitCd > 0) return;
+
+  const cfg = {
+    jab:   { cd: .28, anim: .24, base: 12, sp: 14, pose: () => F.richCombo % 2 ? 'jab' : 'hook', breakGuard: false, label: 'JAB' },
+    heavy: { cd: .48, anim: .38, base: 26, sp: 22, pose: () => 'hook', breakGuard: true,  label: 'HEAVY' },
+    kick:  { cd: .38, anim: .32, base: 19, sp: 18, pose: () => F.richCombo % 2 ? 'kick' : 'rkick', breakGuard: false, label: 'KICK' }
+  }[kind] || { cd: .24, anim: .24, base: 16, sp: 18, pose: () => 'jab', breakGuard: false, label: 'JAB' };
+
+  F.hitCd = cfg.cd;
+  F.richAnim = cfg.anim;
+  F.richPose = cfg.pose(); F.richPoseT = cfg.anim + .08;
+  F.richX = damp(F.richX, F.foeX - .19, 14, .14);
+
   const dist = Math.abs(F.foeX - F.richX);
-  F.richX = damp(F.richX, F.foeX - .20, 8, .12);
-  if (dist < .38) {
-    const guarded = Math.random() < .28;
-    if (guarded) {
-      F.foeBlockT = .35; F.foePose = 'block'; F.foePoseT = .38;
-      F.foeX = clamp(F.foeX + rand(.02, .06), .55, .86);
-      addScore('smooth', 10, W * F.foeX, H * .38, 'BLOCKED');
-      beep(320, .08, 'square', .05);
-      ruch(F.foe.short + ' blocked that one. Mix punch and kick, darlin.');
+  const maxRange = kind === 'kick' ? .48 : .42;
+  if (dist < maxRange) {
+    const guarded = F.foeStunT <= 0 && Math.random() < .22;
+    if (guarded && !cfg.breakGuard) {
+      F.foeBlockT = .30; F.foePose = 'block'; F.foePoseT = .32;
+      F.foeX = clamp(F.foeX + .03, .56, .84);
+      F.special = clamp(F.special + 10, 0, 100);
+      addScore('smooth', 15, W * F.foeX, H * .38, 'BLOCKED! USE HEAVY');
+      beep(320, .07, 'square', .05);
+      ruch(F.foe.short + ' blocked! Hit HEAVY to shatter their guard!');
     } else {
-      const dmg = kind === 'punch' ? 7 : 10;
-      F.foeHp -= dmg;
+      F.richCombo++;
+      F.comboResetT = 1.65;
+      const comboMult = 1 + Math.min(.60, (F.richCombo - 1) * .15);
+      const counterMult = F.counterT > 0 ? 1.45 : 1;
+      const wasCounter = F.counterT > 0;
+      if (wasCounter) F.counterT = 0;
+      const guardBroke = guarded && cfg.breakGuard;
+      const dmg = Math.round(cfg.base * comboMult * counterMult * (guardBroke ? 1.15 : 1));
+      F.foeHp = Math.max(0, F.foeHp - dmg);
+      F.special = clamp(F.special + cfg.sp * (wasCounter ? 1.4 : 1), 0, 100);
+      if (guardBroke || kind === 'heavy') { F.foeStunT = .55; S.hitstop = .06; }
       F.foePose = F.foeHp <= 0 ? 'down' : 'hit';
-      F.foePoseT = F.foeHp <= 0 ? 2.2 : .32;
+      F.foePoseT = F.foeHp <= 0 ? 2.2 : .34;
       if (F.foeHp <= 0) F.foeDownT = 2.2;
-      addScore('savage', kind === 'punch' ? 25 : 40, W * F.foeX, H * .38, (kind === 'punch' ? 'PUNCH ' : 'KICK ') + dmg);
-      beep(kind === 'punch' ? 150 : 110, .1, 'square', .07);
-      burst(W * F.foeX, H * .48, '#fbbf24', 14);
-      S.shake = Math.max(S.shake, 5);
+      F.foeX = clamp(F.foeX + (kind === 'heavy' ? .07 : .03), .56, .85);
+      const tag = guardBroke ? 'GUARD BREAK -' + dmg : wasCounter ? 'COUNTER -' + dmg : (F.richCombo >= 3 ? F.richCombo + ' HIT ' : '') + cfg.label + ' -' + dmg;
+      addScore('savage', dmg * 2, W * F.foeX, H * .38, tag);
+      beep(kind === 'heavy' ? 105 : kind === 'kick' ? 125 : 165, .09, 'square', .08);
+      burst(W * F.foeX, H * .48, guardBroke ? '#22d3ee' : '#fbbf24', kind === 'heavy' ? 20 : 12);
+      S.shake = Math.max(S.shake, kind === 'heavy' ? 8 : 4);
       if (F.foeHp <= 0) win();
     }
-  } else ruch('Step into it, darlin. Closer.');
+  } else {
+    ruch('Step in with KICK, darlin!');
+  }
 }
+
 function win(){
   F.over = true;
-  addScore('smooth', 250, W / 2, H * .35, 'KO +250');
-  addScore('savage', 150, W / 2, H * .42, F.foe.short + ' DOWN +150');
+  addScore('smooth', 250, W / 2, H * .34, 'KO +250');
+  addScore('savage', 150, W / 2, H * .41, F.foe.short + ' DOWN +150');
   const loot = F.foe.kdu;
   if (loot > 0) {
     lootAnim = { foe: F.foe, remaining: loot, total: loot, t: 0 };
-    floaters.push({ x: W * F.foeX, y: H * .30, text: '+' + loot + ' KDU TO RICH', t: 1.6, color: '#fde68a' });
+    pushFloater(W * F.foeX, H * .29, '+' + loot + ' KDU TO RICH', '#fde68a', 1.6);
     beep(1046, .14, 'triangle', .07);
     setTimeout(() => beep(1318, .16, 'triangle', .07), 140);
   }
   if (F.returnMode) {
     const back = F.returnMode, foe = F.foe;
-    ruch('KO. ' + foe.short + ' is done talkin. Back in the Escalade, darlin, delivery still rollin.', true);
+    ruch('KO! ' + foe.short + ' is down and their KDU is yours. Back in the Escalade, darlin!', true);
     setTimeout(() => {
       if (S.mode !== 'fight') return;
       traffic = traffic.filter(c => c.driver !== foe);
@@ -551,13 +687,13 @@ function win(){
         return;
       }
       S.mode = back;
-      $('mode').textContent = back === 'drive' ? 'NIGHT DRIVE' : 'VS EVERYBODY';
+      $('mode').textContent = back === 'drive' ? 'NIGHT DRIVE' : 'DEMO DERBY';
       $('rageBtn').classList.remove('hidden');
       rageCooldown = 0; rageTimer = rand(180, 300);
-      ruch('Back behind the wheel. Hold GAS to roll, thumb on top, other thumb ready to shift.', true);
+      ruch('Back behind the wheel. Hold GAS to roll, thumb on top of the wheel!', true);
     }, 1500);
   } else {
-    ruch('KO. Tank is down. Smooth, savage, still handsome. ' + CITY.name + ' is ours.', true);
+    ruch('KO! Tank is down. Smooth, savage, still handsome. ' + CITY.name + ' is ours.', true);
     setTimeout(() => { if (S.mode === 'fight') showEnd(); }, 1400);
   }
 }
@@ -573,7 +709,7 @@ $('startBtn').onclick = () => {
   S.smooth = 0; S.savage = 0; S.kdu = 0; S.kduLooted = 0; lootAnim = null;
   shuffleRoster(); rageTimer = rand(150, 240); rageWarn = 0;
   updateHud(); resetDrive(); setMode('drive');
-  ruch('Hold that big GAS pedal to roll, darlin. Thumb on top of the wheel, BRAKE beside GAS, SHIFT pads up top. Red ROAD RAGE starts a fight anytime.', true);
+  ruch('Hold that big GAS pedal to roll, darlin. Thumb on top of the wheel, BRAKE beside GAS, SHIFT pads up top. Red ROAD RAGE fights anytime.', true);
   beep(440, .12, 'triangle', .06);
 };
 
@@ -582,10 +718,14 @@ cv.addEventListener('pointerdown', e => {
   const x = e.clientX, y = e.clientY, L = layout();
   pointers.set(e.pointerId, { x, y, sx: x, sy: y });
   if (S.mode === 'fight') {
-    if (y > H * .72) {
-      if (x < W * .38) fightHit('punch');
-      else if (x < W * .68) fightHit('kick');
-      else { F.block = true; fightBlockPointer = e.pointerId; }
+    const FP = fightPadLayout();
+    for (const b of FP.btns) {
+      if (x >= b.x - 4 && x <= b.x + b.w + 4 && y >= b.y - 4 && y <= b.y + b.h + 4) {
+        if (b.id === 'block') { F.block = true; fightBlockPointer = e.pointerId; }
+        else if (b.id === 'dodge') fightDodge();
+        else fightHit(b.id);
+        return;
+      }
     }
     return;
   }
@@ -624,9 +764,10 @@ cv.addEventListener('pointerup', endPointer);
 cv.addEventListener('pointercancel', endPointer);
 
 function burst(x, y, color, n){
-  for (let i = 0; i < n; i++) sparks.push({ x, y, vx: rand(-220, 220), vy: rand(-260, 60), t: rand(.25, .7), color });
+  for (let i = 0; i < n; i++) sparks.push({ x, y, vx: rand(-240, 240), vy: rand(-270, 70), t: rand(.22, .65), color });
 }
 function update(dt){
+  if (S.hitstop > 0) { S.hitstop -= dt; S.shake = Math.max(0, S.shake - dt * 16); return; }
   S.time += dt;
   shiftCooldown = Math.max(0, shiftCooldown - dt);
   rageCooldown = Math.max(0, rageCooldown - dt);
@@ -641,11 +782,11 @@ function update(dt){
     rageTimer -= dt;
     if (rageTimer <= 0) { rageTimer = rand(180, 300); if (rageCooldown <= 0) triggerRandomRage(); }
   }
-  S.shake = Math.max(0, S.shake - dt * 22);
+  S.shake = Math.max(0, S.shake - dt * 24);
   S.flash = Math.max(0, S.flash - dt);
   if (lootAnim) {
     lootAnim.t += dt;
-    const move = Math.min(lootAnim.remaining, Math.max(1, Math.ceil(lootAnim.total * dt / 1.05)));
+    const move = Math.min(lootAnim.remaining, Math.max(1, Math.ceil(lootAnim.total * dt / 1.0)));
     lootAnim.remaining -= move;
     lootAnim.foe.kdu = Math.max(0, lootAnim.foe.kdu - move);
     S.kdu += move; S.kduLooted += move; S.walletPulse = .35; updateHud();
@@ -655,8 +796,8 @@ function update(dt){
   floaters.forEach(f => { f.t -= dt; f.y -= 34 * dt; }); floaters = floaters.filter(f => f.t > 0);
   sparks.forEach(s => { s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 520 * dt; }); sparks = sparks.filter(s => s.t > 0);
   smoke.forEach(s => { s.t -= dt; s.rise += dt; s.lane += s.drift * dt; }); smoke = smoke.filter(s => s.t > 0);
-  spray.forEach(p => { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 16; }); spray = spray.filter(p => p.t > 0);
-  rain.forEach(r => { r.y += dt * r.s * (1.5 + P.speed * .65); r.x += dt * (.08 - P.steer * .08); if (r.y > 1) { r.y = -.02; r.x = Math.random(); } });
+  spray.forEach(p => { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 18; }); spray = spray.filter(p => p.t > 0);
+  rain.forEach(r => { r.y += dt * r.s * (1.55 + P.speed * .65); r.x += dt * (.07 - P.steer * .09); if (r.y > 1) { r.y = -.02; r.x = Math.random(); } });
 
   if (S.mode === 'drive' || S.mode === 'derby') {
     let kb = (keys['arrowright'] || keys['d'] ? 1 : 0) - (keys['arrowleft'] || keys['a'] ? 1 : 0);
@@ -687,19 +828,19 @@ function update(dt){
   if (S.mode === 'fight') updateFight(dt);
 }
 
-function roadCurve(z){ return Math.sin((S.time * .35) + z * .0038) * .52; }
+function roadCurve(z){ return Math.sin((S.time * .28) + z * .0032) * .42; }
 function updateDrive(dt){
   const accel = P.steer * (2.6 + P.speed * 2.2);
   P.vx += accel * dt; P.vx *= Math.exp(-5.2 * dt); P.x += P.vx * dt;
-  if (P.x < -1.10 || P.x > 1.10) { P.x = clamp(P.x, -1.10, 1.10); P.vx *= .35; }
+  if (P.x < -1.04 || P.x > 1.04) { P.x = clamp(P.x, -1.04, 1.04); P.vx *= .35; }
   cleanT += dt; if (cleanT > 2 && P.speed > .45) { cleanT = 0; addScore('smooth', 10); }
   const dz = P.speed * 920 * dt;
-  if (P.speed > .22 && GFX.q >= .7) {
-    const L = layout(), px = W / 2 + P.x * W * .18, py = L.dashTop - 16;
-    const escW = clamp(W * .50, 175, 250);
-    [-.36, .36].forEach(s => {
-      if (Math.random() < clamp(P.speed * .75, .15, .85)) {
-        spray.push({ x: px + s * escW, y: py + rand(-4, 4), vx: s * rand(22, 64) - P.steer * 28, vy: rand(-26, 12), r: rand(3, 6), t: rand(.22, .45) });
+  if (P.speed > .20 && GFX.q >= .65) {
+    const L = layout(), px = W / 2 + P.x * W * .17, py = L.dashTop - 16;
+    const escW = clamp(W * .42, 152, 212);
+    [-.34, .34].forEach(s => {
+      if (Math.random() < clamp(P.speed * .8, .18, .90)) {
+        spray.push({ x: px + s * escW, y: py + rand(-3, 3), vx: s * rand(18, 56) - P.steer * 26, vy: rand(-22, 10), r: rand(3, 6), t: rand(.22, .42) });
       }
     });
   }
@@ -712,8 +853,8 @@ function updateDrive(dt){
     }
     c.z -= (P.speed - c.speed * .72) * 920 * dt;
     c.changeT -= dt;
-    if (c.changeT < 0) { c.changeT = rand(1.4, 4.2); c.laneT = clamp(c.lane + rand(-.85, .85), -.80, .80); c.speed = clamp(c.speed + rand(-.18, .18), .62, 1.28); }
-    c.lane += c.pushV * dt; c.pushV *= Math.exp(-4.2 * dt); c.lane = damp(c.lane, c.laneT, 1.5, dt) + Math.sin(c.wob) * .0007;
+    if (c.changeT < 0) { c.changeT = rand(1.4, 4.2); c.laneT = clamp(c.lane + rand(-.80, .80), -.74, .74); c.speed = clamp(c.speed + rand(-.18, .18), .62, 1.26); }
+    c.lane += c.pushV * dt; c.pushV *= Math.exp(-4.2 * dt); c.lane = damp(c.lane, c.laneT, 1.5, dt) + Math.sin(c.wob) * .0006;
     if (c.hp < c.maxHp * .68) {
       c.smokeT -= dt;
       if (c.smokeT <= 0) {
@@ -748,19 +889,27 @@ function updateDrive(dt){
 }
 
 function updateDerby(dt){
-  const L = layout();
-  D.angle += P.steer * dt * 2.5 * clamp(P.speed + .25, 0, 1.2);
-  const thrust = 300 * P.speed;
+  const B = arenaBounds();
+  D.angle += P.steer * dt * 2.8 * clamp(P.speed + .30, 0, 1.3);
+  const thrust = 340 * P.speed;
   D.vx += Math.cos(D.angle) * thrust * dt; D.vy += Math.sin(D.angle) * thrust * dt;
   D.vx *= Math.exp(-1.15 * dt); D.vy *= Math.exp(-1.15 * dt);
   D.x += D.vx * dt; D.y += D.vy * dt;
-  D.x = clamp(D.x, 36, W - 36); D.y = clamp(D.y, 112, L.dashTop - 36);
+  if (D.x < B.left + 20 || D.x > B.right - 20) { D.x = clamp(D.x, B.left + 20, B.right - 20); D.vx *= -.45; }
+  if (D.y < B.top + 20 || D.y > B.bottom - 20) { D.y = clamp(D.y, B.top + 20, B.bottom - 20); D.vy *= -.45; }
+  if (Math.hypot(D.vx, D.vy) > 95 && Math.abs(P.steer) > .25) {
+    skids.push({ x: D.x, y: D.y, a: D.angle, t: 3.5 });
+    if (skids.length > 60) skids.shift();
+  }
+  skids.forEach(sk => { sk.t -= dt; }); skids = skids.filter(sk => sk.t > 0);
+
   D.rivals.forEach(r => {
     r.t += dt; r.hitCd -= dt;
     if (r.state === 'off') {
-      r.offT += dt; r.angle += r.spinV * dt; r.spinV *= Math.exp(-.8 * dt);
-      r.x += r.vx * dt; r.y += r.vy * dt; r.vx *= Math.exp(-1.5 * dt); r.vy *= Math.exp(-1.5 * dt);
-      if (Math.random() < .65) burst(r.x, r.y, '#94a3b8', 2);
+      r.offT += dt; r.angle += r.spinV * dt; r.spinV *= Math.exp(-.9 * dt);
+      r.x += r.vx * dt; r.y += r.vy * dt; r.vx *= Math.exp(-1.6 * dt); r.vy *= Math.exp(-1.6 * dt);
+      r.x = clamp(r.x, B.left + 14, B.right - 14); r.y = clamp(r.y, B.top + 14, B.bottom - 14);
+      if (Math.random() < .5) burst(r.x, r.y, '#94a3b8', 1);
       return;
     }
     if (r.hp <= 0) return;
@@ -768,35 +917,32 @@ function updateDerby(dt){
     const want = Math.atan2(dy, dx) + Math.sin(r.t * 1.7) * .55;
     let da = ((want - r.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
     r.angle += clamp(da, -2.4 * dt, 2.4 * dt);
-    const sp = dist > 150 ? 210 : 150;
+    const sp = dist > 150 ? 200 : 140;
     r.vx += Math.cos(r.angle) * sp * dt; r.vy += Math.sin(r.angle) * sp * dt;
-    r.vx *= Math.exp(-1.3 * dt); r.vy *= Math.exp(-1.3 * dt);
+    r.vx *= Math.exp(-1.35 * dt); r.vy *= Math.exp(-1.35 * dt);
     r.x += r.vx * dt; r.y += r.vy * dt;
-    r.x = clamp(r.x, 34, W - 34); r.y = clamp(r.y, 110, L.dashTop - 34);
-    if (dist < 50 && r.hitCd <= 0) {
-      r.hitCd = .65;
+    r.x = clamp(r.x, B.left + 20, B.right - 20); r.y = clamp(r.y, B.top + 20, B.bottom - 20);
+    if (dist < 48 && r.hitCd <= 0) {
+      r.hitCd = .55;
       const impact = Math.hypot(D.vx - r.vx, D.vy - r.vy);
-      if (impact > 105) {
-        r.hp--; addScore('savage', 120, r.x, r.y - 40, 'RAM +120');
-        burst(r.x, r.y, '#f59e0b', 20); burst(r.x, r.y, '#e2e8f0', 10);
+      if (impact > 90) {
+        r.hp--; addScore('savage', 120, r.x, r.y - 36, 'RAM! +120');
+        burst(r.x, r.y, '#f59e0b', 24); burst(r.x, r.y, '#e2e8f0', 12);
         S.shake = 10; beep(80, .16, 'square', .09);
         const awayX = -dx / dist, awayY = -dy / dist;
-        r.vx += awayX * (280 + impact * .45); r.vy += awayY * (280 + impact * .45);
+        r.vx += awayX * (310 + impact * .5); r.vy += awayY * (310 + impact * .5);
         damageArmor(impact > 230 ? 4 : 2);
-        const nearEdge = r.x < 82 || r.x > W - 82 || r.y < 150 || r.y > L.dashTop - 82;
-        if (r.state === 'normal' && ((nearEdge && impact > 175) || (r.hp <= 0 && impact > 205))) {
+        const nearEdge = r.x < B.left + 48 || r.x > B.right - 48 || r.y < B.top + 48 || r.y > B.bottom - 48;
+        if (r.state === 'normal' && (r.hp <= 0 || (nearEdge && impact > 165))) {
           r.state = 'off'; r.offT = 0; r.hp = 0; r.spinV = (awayX >= 0 ? 1 : -1) * rand(5, 8);
-          r.vx += awayX * 260; r.vy += awayY * 260; S.runOffs++;
-          const paid = awardKdu(r.driver, Math.ceil(r.driver.kdu * .35), r.x, Math.max(118, r.y - 72), r.driver.short + ' RUN OFF');
-          addScore('savage', 300, r.x, Math.max(142, r.y - 42), 'RUN OFF EDGE +300');
-          ruch(r.driver.short + ' just left the arena sideways, darlin. ' + paid + ' KDU spill is yours.', true);
-        } else if (r.hp <= 0) {
-          addScore('savage', 300, r.x, r.y - 70, 'WRECKED +300');
-          ruch('That one is scrap, darlin. Next.');
-        } else ruch('Good hit, partner. ' + r.driver.short + ' is smokin now.');
+          r.vx += awayX * 220; r.vy += awayY * 220; S.runOffs++;
+          const paid = awardKdu(r.driver, Math.ceil(r.driver.kdu * .35), r.x, Math.max(150, r.y - 60), r.driver.short + ' WRECKED');
+          addScore('savage', 300, r.x, Math.max(172, r.y - 32), 'WRECKED! +300');
+          ruch(r.driver.short + ' is wrecked, darlin! ' + paid + ' KDU spill is yours!', true);
+        } else ruch('CRUNCH! ' + r.driver.short + ' is smokin now, hit em again!');
       } else {
         damageArmor(2); S.shake = 5;
-        ruch('Harder, partner. Gear up and hit em again.');
+        ruch('Hold GAS to build RAM SPEED, partner!');
       }
     }
   });
@@ -808,56 +954,69 @@ function updateDerby(dt){
     }
   }
   S.armor = D.armor;
-  if (D.armor <= 0) { D.armor = 45; S.armor = 45; P.speed = .3; ruch('She is hurt but she is not done. Keep drivin.'); }
+  if (D.armor <= 0) { D.armor = 50; S.armor = 50; P.speed = .3; ruch('She is hurt but she is not done. Keep drivin.'); }
 }
 
 function updateFight(dt){
   F.richPoseT = Math.max(0, (F.richPoseT || 0) - dt);
   F.foePoseT = Math.max(0, (F.foePoseT || 0) - dt);
+  F.dodgeT = Math.max(0, (F.dodgeT || 0) - dt);
+  F.counterT = Math.max(0, (F.counterT || 0) - dt);
+  F.foeStunT = Math.max(0, (F.foeStunT || 0) - dt);
+  F.specialFlash = Math.max(0, (F.specialFlash || 0) - dt);
+  if (F.comboResetT > 0) { F.comboResetT -= dt; if (F.comboResetT <= 0) F.richCombo = 0; }
   if (F.foeHp <= 0) F.foePose = 'down';
-  else if (F.foePoseT <= 0) F.foePose = (Math.floor(S.time * 2.2) % 2 ? 'stance' : 'walk');
+  else if (F.foePoseT <= 0) F.foePose = (Math.floor(S.time * 2.4) % 2 ? 'stance' : 'walk');
   if (F.richDownT > 0) { F.richDownT -= dt; F.richPose = F.richDownT > .55 ? 'down' : 'getup'; }
-  else if (F.richPoseT <= 0) F.richPose = F.block ? 'block' : (Math.floor(S.time * 2.2) % 2 ? 'walk' : 'stance');
+  else if (F.richPoseT <= 0) F.richPose = F.block ? 'block' : (Math.floor(S.time * 2.4) % 2 ? 'walk' : 'stance');
   if (F.over) return;
   F.richAnim = Math.max(0, F.richAnim - dt);
   F.foeAnim = Math.max(0, F.foeAnim - dt);
   F.hitCd = Math.max(0, (F.hitCd || 0) - dt);
   F.foeBlockT = Math.max(0, (F.foeBlockT || 0) - dt);
-  F.richX = damp(F.richX, .34, 2.2, dt);
-  F.foeX = damp(F.foeX, .68 + Math.sin(S.time * 1.6) * .035, 2.5, dt);
-  F.foeT -= dt;
+  F.richX = damp(F.richX, F.dodgeT > 0 ? .24 : .35, 4.5, dt);
+  F.foeX = damp(F.foeX, .67 + Math.sin(S.time * 1.9) * .03, 3.0, dt);
+  if (F.foeStunT <= 0) F.foeT -= dt;
   if (F.foeT < 0) {
-    F.foeT = F.foe.atk * rand(1.7, 2.5);
-    F.foeAnim = .36; F.foeKind = Math.random() < .5 ? 'punch' : 'kick';
+    F.foeT = F.foe.atk * rand(1.15, 1.75);
+    F.foeAnim = .32; F.foeKind = Math.random() < .5 ? 'punch' : 'kick';
     F.foeCombo++;
     F.foePose = F.foeKind === 'punch' ? (F.foeCombo % 2 ? 'jab' : 'hook') : (F.foeCombo % 2 ? 'kick' : 'rkick');
-    F.foePoseT = .36;
-    if (F.richDownT <= 0) { F.richPose = F.block ? 'block' : 'hit'; F.richPoseT = .32; }
-    const raw = Math.round((F.foe.dmg + (F.foeKind === 'kick' ? 3 : 0)) * .48);
-    const dmg = F.block ? Math.max(1, Math.round(raw * .22)) : raw;
+    F.foePoseT = .34;
+    if (F.dodgeT > 0) {
+      F.special = clamp(F.special + 24, 0, 100);
+      F.counterT = 1.4;
+      addScore('smooth', 60, W * F.richX, H * .36, 'DODGED! COUNTER READY');
+      beep(780, .10, 'triangle', .08);
+      return;
+    }
+    if (F.richDownT <= 0) { F.richPose = F.block ? 'block' : 'hit'; F.richPoseT = .30; }
+    const raw = Math.round((F.foe.dmg + (F.foeKind === 'kick' ? 4 : 0)) * .75);
+    const dmg = F.block ? Math.max(2, Math.round(raw * .18)) : raw;
+    if (F.block) F.special = clamp(F.special + 18, 0, 100);
     F.richHp -= dmg;
-    addScore(F.block ? 'smooth' : 'savage', F.block ? 25 : 0, W * F.richX, H * .36, F.block ? 'BLOCKED +25' : F.foe.move);
-    beep(F.block ? 300 : 120, .1, 'square', .06);
+    addScore(F.block ? 'smooth' : 'savage', F.block ? 30 : 0, W * F.richX, H * .36, F.block ? 'PARRY +18% SP' : F.foe.move + ' -' + dmg);
+    beep(F.block ? 360 : 120, .09, 'square', .06);
     if (F.richHp <= 0) {
-      F.richHp = 170; F.richDownT = 1.35; F.richPose = 'down';
+      F.richHp = 120; F.richDownT = 1.15; F.richPose = 'down';
       if (F.atRisk > 0 && !F.paidRisk) {
         F.paidRisk = true;
         const lost = Math.min(F.atRisk, S.kdu);
         S.kdu -= lost; F.foe.kdu += lost;
-        floaters.push({ x: W * F.richX, y: H * .32, text: '-' + lost + ' KDU TO ' + F.foe.short, t: 1.8, color: '#fca5a5' });
+        pushFloater(W * F.richX, H * .32, '-' + lost + ' KDU TO ' + F.foe.short, '#fca5a5', 1.8);
         updateHud();
-        ruch('You went down, darlin. ' + lost + ' KDU at risk just went to ' + F.foe.short + '. Get up and win it back.', true);
+        ruch('You went down, darlin. ' + lost + ' KDU went to ' + F.foe.short + '. Get up and win it back!', true);
         F.atRisk = 0;
-      } else ruch('Get up, Chocolate Nuts. ' + F.foe.short + ' aint finished and neither are you.', true);
+      } else ruch('Get up, Chocolate Nuts! Hit SPECIAL when it glows!', true);
     }
   }
 }
 
-/* ===== PLAYSTATION 7 GLOSSY COMPOSITING ENGINE ===== */
+/* ===== V2 PHOTOREAL WET-ASPHALT & GLOSSY COMPOSITING ENGINE ===== */
 function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 const GFX = {
   q: 1, ms: 16,
-  drops: Array.from({ length: 42 }, (_, i) => ({ x: (i * 37 % 101) / 101, y: (i * 53 % 97) / 97, r: 1.4 + (i % 4), v: .007 + (i % 6) * .0035 }))
+  drops: Array.from({ length: 34 }, (_, i) => ({ x: (i * 37 % 101) / 101, y: (i * 53 % 97) / 97, r: 1.3 + (i % 4), v: .007 + (i % 6) * .0035 }))
 };
 
 function glow(x, y, r, color, alpha){
@@ -869,21 +1028,21 @@ function glow(x, y, r, color, alpha){
   ctx.restore();
 }
 
-function paintSweep(x, y, w, h, phase, alpha = .42){
+function paintSweep(x, y, w, h, phase, alpha = .38){
   ctx.save();
   rr(x, y, w, h, Math.min(w, h) * .16);
   ctx.clip();
   ctx.globalCompositeOperation = 'lighter';
-  const sx = x + (((phase % 1.8) + 1.8) % 1.8 - .4) * w;
-  const g = ctx.createLinearGradient(sx - w * .24, 0, sx + w * .24, 0);
+  const sx = x + (((phase % 1.9) + 1.9) % 1.9 - .45) * w;
+  const g = ctx.createLinearGradient(sx - w * .22, 0, sx + w * .22, 0);
   g.addColorStop(0, 'transparent');
-  g.addColorStop(.36, 'rgba(236,72,153,' + (alpha * .52) + ')');
-  g.addColorStop(.50, 'rgba(255,255,255,' + (alpha * .88) + ')');
-  g.addColorStop(.64, 'rgba(34,211,238,' + (alpha * .58) + ')');
+  g.addColorStop(.38, 'rgba(236,72,153,' + (alpha * .45) + ')');
+  g.addColorStop(.50, 'rgba(255,255,255,' + (alpha * .82) + ')');
+  g.addColorStop(.62, 'rgba(34,211,238,' + (alpha * .50) + ')');
   g.addColorStop(1, 'transparent');
   ctx.fillStyle = g;
   ctx.save(); ctx.translate(sx, y + h / 2); ctx.rotate(-.24);
-  ctx.fillRect(-w * .26, -h, w * .52, h * 2);
+  ctx.fillRect(-w * .24, -h, w * .48, h * 2);
   ctx.restore();
   ctx.restore();
 }
@@ -892,14 +1051,14 @@ function chromeGlint(x, y, w, phase, alpha = .75){
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const gx = x + (((phase % 1.4) + 1.4) % 1.4 - .2) * w;
-  const g = ctx.createLinearGradient(gx - w * .22, y, gx + w * .22, y);
+  const g = ctx.createLinearGradient(gx - w * .20, y, gx + w * .20, y);
   g.addColorStop(0, 'transparent');
-  g.addColorStop(.45, 'rgba(186,230,253,' + (alpha * .6) + ')');
+  g.addColorStop(.45, 'rgba(186,230,253,' + (alpha * .55) + ')');
   g.addColorStop(.50, 'rgba(255,255,255,' + alpha + ')');
-  g.addColorStop(.55, 'rgba(244,114,182,' + (alpha * .55) + ')');
+  g.addColorStop(.55, 'rgba(244,114,182,' + (alpha * .5) + ')');
   g.addColorStop(1, 'transparent');
   ctx.fillStyle = g;
-  ctx.fillRect(x, y - 2, w, 4);
+  ctx.fillRect(x, y - 1.5, w, 3);
   ctx.restore();
 }
 
@@ -911,196 +1070,249 @@ function drawCoverImage(img, x, y, w, h, parallaxX = 0, alignY = .35){
   ctx.drawImage(img, dx, dy, dw, dh);
 }
 
-/* Futuristic Neon Bay skyline & illuminated suspension arch bridge */
+/* Crisp futuristic Neon Bay skyline above horizon with smooth atmospheric mist into the wet highway */
 function drawBackground(){
-  const horizon = H * .445;
+  const horizon = H * .425;
   const bg = artReady('bridgeBg');
   if (bg) {
     ctx.save();
-    ctx.beginPath(); ctx.rect(0, 0, W, horizon + 12); ctx.clip();
-    const parX = clamp(-P.x * 34, -W * .12, W * .12);
-    const pulse = 1 + Math.sin(S.time * 1.1) * .006 + P.speed * .018;
-    ctx.translate(W / 2, horizon * .52);
-    ctx.scale(pulse, pulse);
-    ctx.translate(-W / 2, -horizon * .52);
-    drawCoverImage(bg, 0, 0, W, horizon + 28, parX, .16);
+    ctx.beginPath(); ctx.rect(0, 0, W, horizon + 6); ctx.clip();
+    const parX = clamp(-P.x * 30, -W * .10, W * .10);
+    drawCoverImage(bg, 0, 0, W, horizon + 20, parX, .14);
     ctx.restore();
   } else {
     const g = ctx.createLinearGradient(0, 0, 0, horizon);
     g.addColorStop(0, '#050816'); g.addColorStop(1, '#172554');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizon);
   }
-  /* Live animated futuristic monorail light zipping across the skyline */
+  /* Live animated monorail streak across futuristic skyline */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const trainX = ((S.time * 190) % (W * 1.6)) - W * .3;
-  const tg = ctx.createLinearGradient(trainX - 80, 0, trainX + 40, 0);
-  tg.addColorStop(0, 'transparent'); tg.addColorStop(.7, 'rgba(34,211,238,.55)'); tg.addColorStop(1, 'rgba(255,255,255,.9)');
-  ctx.fillStyle = tg; ctx.fillRect(trainX - 80, horizon * .61, 120, 3);
-  /* Animated neon city flicker pools */
-  const f1 = .18 + Math.sin(S.time * 3.1) * .04;
-  const f2 = .18 + Math.cos(S.time * 2.5) * .04;
-  glow(W * .16, horizon * .88, W * .36, 'rgba(236,72,153,.85)', f1);
-  glow(W * .84, horizon * .86, W * .36, 'rgba(34,211,238,.85)', f2);
-  glow(W * .48, horizon * .74, W * .30, 'rgba(245,158,11,.80)', .15);
+  const trainX = ((S.time * 185) % (W * 1.6)) - W * .3;
+  const tg = ctx.createLinearGradient(trainX - 75, 0, trainX + 35, 0);
+  tg.addColorStop(0, 'transparent'); tg.addColorStop(.7, 'rgba(34,211,238,.55)'); tg.addColorStop(1, 'rgba(255,255,255,.92)');
+  ctx.fillStyle = tg; ctx.fillRect(trainX - 75, horizon * .60, 110, 2.5);
   ctx.restore();
-  /* Seamless atmospheric neon mist blending skyline into wet highway */
-  const hg = ctx.createLinearGradient(0, horizon - 54, 0, horizon + 16);
+
+  /* Smooth atmospheric horizon fog seamlessly transitioning skyline into wet highway deck */
+  const hg = ctx.createLinearGradient(0, horizon - 56, 0, horizon + 18);
   hg.addColorStop(0, 'transparent');
-  hg.addColorStop(.58, 'rgba(12,20,44,.76)');
-  hg.addColorStop(.86, 'rgba(8,14,32,.96)');
-  hg.addColorStop(1, '#070d1f');
-  ctx.fillStyle = hg; ctx.fillRect(0, horizon - 54, W, 70);
+  hg.addColorStop(.55, 'rgba(10,16,34,.72)');
+  hg.addColorStop(.85, 'rgba(8,12,24,.96)');
+  hg.addColorStop(1, '#090d18');
+  ctx.fillStyle = hg; ctx.fillRect(0, horizon - 56, W, 74);
 }
 
 function project(lane, z){
-  const horizon = H * .445, L = layout();
-  const scale = 1 / (1 + z * .010);
-  const y = horizon + (L.dashTop - horizon) * Math.pow(1 - scale, 1.55);
-  const roadHalf = W * .48 * Math.pow(1 - scale, .72) + 20;
-  const cx = W / 2 + (roadCurve(z) - P.x) * roadHalf * .70;
+  const horizon = H * .425, L = layout();
+  const scale = 1 / (1 + z * .0105);
+  const y = horizon + (L.dashTop - horizon) * Math.pow(1 - scale, 1.52);
+  const roadHalf = W * .48 * Math.pow(1 - scale, .74) + 18;
+  const cx = W / 2 + (roadCurve(z) - P.x) * roadHalf * .66;
   return { x: cx + lane * roadHalf, y, scale, roadHalf, cx };
 }
 
+/* Genuine Pseudo-3D Wet-Asphalt Futuristic Highway & Illuminated Bridge Deck (NO cartoon vector lines!) */
 function drawRoad(){
-  const L = layout(), horizon = H * .445;
-  /* Dark wet waterfront sides below horizon */
-  const sideG = ctx.createLinearGradient(0, horizon, 0, L.dashTop);
-  sideG.addColorStop(0, '#070d1f'); sideG.addColorStop(.5, '#040814'); sideG.addColorStop(1, '#02050d');
-  ctx.fillStyle = sideG; ctx.fillRect(0, horizon, W, L.dashTop - horizon);
+  const L = layout(), horizon = H * .425;
+  /* Dark wet waterfront / bridge abyss flanking the highway */
+  const abyssG = ctx.createLinearGradient(0, horizon, 0, L.dashTop);
+  abyssG.addColorStop(0, '#070b16'); abyssG.addColorStop(.5, '#040710'); abyssG.addColorStop(1, '#020409');
+  ctx.fillStyle = abyssG; ctx.fillRect(0, horizon, W, L.dashTop - horizon);
 
-  /* Build road polygon path so we can clip live mirrored skyline reflections onto the wet asphalt! */
-  const leftPts = [], rightPts = [];
-  const N = 26;
+  /* Soft city glow reflected in the dark water flanking the bridge */
+  glow(W * .12, horizon + 45, W * .28, 'rgba(236,72,153,.42)', .16);
+  glow(W * .88, horizon + 45, W * .28, 'rgba(34,211,238,.42)', .16);
+
+  /* Build road + shoulder polygons */
+  const N = 34;
+  const scroll = (S.time * (190 + P.speed * 1350)) % 68;
+  const segs = [];
   for (let i = N; i >= 0; i--) {
-    const p = project(0, i * 38);
-    leftPts.push([p.cx - p.roadHalf, p.y]);
-    rightPts.push([p.cx + p.roadHalf, p.y]);
+    const z = Math.max(1, i * 32 - scroll * .47);
+    segs.push({ z, p: project(0, z), idx: i });
   }
+
+  /* 1. Concrete/steel bridge deck shoulders */
+  ctx.beginPath();
+  ctx.moveTo(segs[0].p.cx - segs[0].p.roadHalf * 1.14, segs[0].p.y);
+  for (let i = 1; i < segs.length; i++) ctx.lineTo(segs[i].p.cx - segs[i].p.roadHalf * 1.14, segs[i].p.y);
+  for (let i = segs.length - 1; i >= 0; i--) ctx.lineTo(segs[i].p.cx + segs[i].p.roadHalf * 1.14, segs[i].p.y);
+  ctx.closePath();
+  const shG = ctx.createLinearGradient(0, horizon, 0, L.dashTop);
+  shG.addColorStop(0, '#141c2e'); shG.addColorStop(.5, '#1b2438'); shG.addColorStop(1, '#0f1624');
+  ctx.fillStyle = shG; ctx.fill();
+
+  /* 2. Main wet-asphalt roadway polygon with real tarmac grain & specular wet sheen */
   ctx.save();
   ctx.beginPath();
-  ctx.moveTo(leftPts[0][0], leftPts[0][1]);
-  for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
-  for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+  ctx.moveTo(segs[0].p.cx - segs[0].p.roadHalf, segs[0].p.y);
+  for (let i = 1; i < segs.length; i++) ctx.lineTo(segs[i].p.cx - segs[i].p.roadHalf, segs[i].p.y);
+  for (let i = segs.length - 1; i >= 0; i--) ctx.lineTo(segs[i].p.cx + segs[i].p.roadHalf, segs[i].p.y);
   ctx.closePath();
-
-  /* Deep mirror-wet black asphalt base */
-  const roadG = ctx.createLinearGradient(0, horizon, 0, L.dashTop);
-  roadG.addColorStop(0, '#0a1226');
-  roadG.addColorStop(.35, '#0c1324');
-  roadG.addColorStop(.75, '#090e1c');
-  roadG.addColorStop(1, '#050812');
-  ctx.fillStyle = roadG;
-  ctx.fill();
   ctx.clip();
 
-  /* LIVE MIRRORED SKYLINE REFLECTION in wet asphalt! */
-  const bg = artReady('bridgeBg');
-  if (bg && GFX.q >= .6) {
+  /* Base wet asphalt gradient + scrolling granular tarmac pattern */
+  const tarmacG = ctx.createLinearGradient(0, horizon, 0, L.dashTop);
+  tarmacG.addColorStop(0, '#0d1424');
+  tarmacG.addColorStop(.30, '#121a2b');
+  tarmacG.addColorStop(.70, '#0f1624');
+  tarmacG.addColorStop(1, '#090d16');
+  ctx.fillStyle = tarmacG; ctx.fillRect(0, horizon, W, L.dashTop - horizon);
+
+  if (tarmacPat) {
     ctx.save();
-    ctx.globalAlpha = .34;
-    ctx.translate(0, horizon * 2);
-    ctx.scale(1, -1.18);
-    const parX = clamp(-P.x * 34, -W * .12, W * .12);
-    drawCoverImage(bg, 0, 0, W, horizon + 16, parX);
+    ctx.globalAlpha = .55;
+    ctx.translate(0, (S.time * (120 + P.speed * 680)) % 128);
+    ctx.fillStyle = tarmacPat;
+    ctx.fillRect(0, horizon - 128, W, L.dashTop - horizon + 256);
     ctx.restore();
-    /* Subtle horizontal rain-ripple distortion bands across the mirrored road */
-    const strips = GFX.q >= .9 ? 16 : 8;
-    for (let s = 0; s < strips; s++) {
-      const sy = horizon + ((s / strips) * (L.dashTop - horizon));
-      const sh = (L.dashTop - horizon) / strips;
-      ctx.fillStyle = s % 2 ? 'rgba(2,6,23,.26)' : 'rgba(56,189,248,.04)';
-      ctx.fillRect(0, sy + Math.sin(S.time * 6 + s) * 2, W, sh * .5);
-    }
   }
 
-  /* Speed-scrolling futuristic bridge deck light ribs & neon reflection streaks */
-  const scroll = (S.time * (160 + P.speed * 1150)) % 76;
-  for (let i = N; i >= 0; i--) {
-    const z = Math.max(2, i * 38 - scroll * .5), z2 = z + 36;
-    const a = project(0, z), b = project(0, z2);
-    const s = 1 - a.scale;
-    /* Subtle deck expansion joint shimmer */
-    ctx.strokeStyle = 'rgba(148,163,184,' + (.08 + s * .10) + ')';
-    ctx.lineWidth = Math.max(1, 2 * s);
-    ctx.beginPath(); ctx.moveTo(a.cx - a.roadHalf, a.y); ctx.lineTo(a.cx + a.roadHalf, a.y); ctx.stroke();
-
-    /* Dashed glowing cyan/white lane markers */
-    if (i % 2 === 0) {
-      [-.36, .36].forEach(lane => {
-        const p1 = project(lane, z), p2 = project(lane, z2);
-        ctx.strokeStyle = 'rgba(224,242,254,' + (.42 + s * .42) + ')';
-        ctx.lineWidth = Math.max(1.2, 4.5 * s);
-        ctx.beginPath(); ctx.moveTo(p2.x, p2.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+  /* Subtle alternating perspective tarmac bands & bridge deck expansion seams */
+  for (let i = 0; i < segs.length - 1; i++) {
+    const a = segs[i].p, b = segs[i + 1].p;
+    const s = 1 - b.scale;
+    if (segs[i].idx % 2 === 0) {
+      ctx.fillStyle = 'rgba(255,255,255,' + (.018 + s * .022) + ')';
+      ctx.beginPath();
+      ctx.moveTo(a.cx - a.roadHalf, a.y); ctx.lineTo(a.cx + a.roadHalf, a.y);
+      ctx.lineTo(b.cx + b.roadHalf, b.y); ctx.lineTo(b.cx - b.roadHalf, b.y);
+      ctx.closePath(); ctx.fill();
+    }
+    /* Crisp bridge deck steel expansion seam every 4 segments */
+    if (segs[i].idx % 4 === 0 && s > .08) {
+      ctx.strokeStyle = 'rgba(148,163,184,' + (.10 + s * .14) + ')';
+      ctx.lineWidth = Math.max(1, 2.2 * s);
+      ctx.beginPath(); ctx.moveTo(b.cx - b.roadHalf, b.y); ctx.lineTo(b.cx + b.roadHalf, b.y); ctx.stroke();
+    }
+    /* Dashed reflective highway lane dividers (3 lanes) */
+    if (segs[i].idx % 2 === 0) {
+      [-.34, .34].forEach(lane => {
+        const x1 = a.cx + lane * a.roadHalf, x2 = b.cx + lane * b.roadHalf;
+        ctx.strokeStyle = 'rgba(241,245,249,' + (.30 + s * .55) + ')';
+        ctx.lineWidth = Math.max(1.2, 4.2 * s);
+        ctx.beginPath(); ctx.moveTo(x1, a.y); ctx.lineTo(x2, b.y); ctx.stroke();
       });
     }
-    /* Wet vertical neon puddle reflections along shoulders */
-    ctx.fillStyle = i % 2 ? 'rgba(236,72,153,.14)' : 'rgba(34,211,238,.14)';
-    ctx.fillRect(a.cx - a.roadHalf * .88, b.y, Math.max(3, 12 * s), Math.max(2, a.y - b.y));
-    ctx.fillStyle = i % 2 ? 'rgba(34,211,238,.14)' : 'rgba(245,158,11,.12)';
-    ctx.fillRect(a.cx + a.roadHalf * .76, b.y, Math.max(3, 12 * s), Math.max(2, a.y - b.y));
+    /* Solid shoulder edge painted lines (warm amber left, crisp white right) */
+    ctx.strokeStyle = 'rgba(251,191,36,' + (.35 + s * .45) + ')';
+    ctx.lineWidth = Math.max(1.2, 3.6 * s);
+    ctx.beginPath(); ctx.moveTo(a.cx - a.roadHalf * .95, a.y); ctx.lineTo(b.cx - b.roadHalf * .95, b.y); ctx.stroke();
+    ctx.strokeStyle = 'rgba(226,232,240,' + (.35 + s * .45) + ')';
+    ctx.beginPath(); ctx.moveTo(a.cx + a.roadHalf * .95, a.y); ctx.lineTo(b.cx + b.roadHalf * .95, b.y); ctx.stroke();
   }
 
-  /* Animated mirror-wet rain puddles with concentric ripples */
-  for (let i = 0; i < 6; i++) {
-    const pz = ((i * 165 - S.time * (140 + P.speed * 760)) % 990 + 990) % 990;
-    const pr = project(i % 2 ? .44 : -.44, pz), s = 1 - pr.scale;
-    if (s > .14) drawWetPuddle(pr.x, pr.y, clamp(W * .34 * s, 26, W * .38), i);
-  }
-  ctx.restore();
-
-  /* Glowing futuristic neon side light rails (pink left, cyan right) + passing light pylons */
+  /* Soft organic radial neon reflections melting into the wet asphalt (zero hard rectangle edges!) */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  [-1, 1].forEach(side => {
-    ctx.strokeStyle = side < 0 ? 'rgba(236,72,153,.92)' : 'rgba(34,211,238,.92)';
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    const pts = side < 0 ? leftPts : rightPts;
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-    ctx.stroke();
+  const roadSpan = L.dashTop - horizon;
+  [
+    { fx: .20, fy: .24, rx: W * .30, ry: roadSpan * .48, c: 'rgba(236,72,153,.16)' },
+    { fx: .50, fy: .16, rx: W * .36, ry: roadSpan * .42, c: 'rgba(245,158,11,.15)' },
+    { fx: .80, fy: .24, rx: W * .30, ry: roadSpan * .48, c: 'rgba(34,211,238,.16)' }
+  ].forEach((rp, idx) => {
+    const cxR = W * rp.fx - P.x * 22 + Math.sin(S.time * 1.8 + idx) * 6;
+    const cyR = horizon + roadSpan * rp.fy;
+    ctx.save();
+    ctx.translate(cxR, cyR);
+    ctx.scale(1, rp.ry / rp.rx);
+    const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rp.rx);
+    rg.addColorStop(0, rp.c);
+    rg.addColorStop(1, 'transparent');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(0, 0, rp.rx, 0, 7); ctx.fill();
+    ctx.restore();
   });
-  /* Passing futuristic bridge light pylons rushing by at speed */
+  ctx.restore();
+
+  /* Wet rain puddles with soft concentric ripples */
   for (let i = 0; i < 5; i++) {
-    const pz = ((i * 210 - S.time * (180 + P.speed * 980)) % 1050 + 1050) % 1050;
-    const pl = project(-1.03, pz), pr = project(1.03, pz), s = 1 - pl.scale;
-    if (s > .12) {
-      const h = clamp(H * .18 * s, 10, H * .22);
-      ctx.strokeStyle = 'rgba(245,158,11,' + (.35 + s * .5) + ')';
-      ctx.lineWidth = Math.max(1.5, 4 * s);
-      ctx.beginPath(); ctx.moveTo(pl.x, pl.y); ctx.lineTo(pl.x - 6 * s, pl.y - h); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(pr.x, pr.y); ctx.lineTo(pr.x + 6 * s, pr.y - h); ctx.stroke();
-      glow(pl.x - 6 * s, pl.y - h, 20 * s, 'rgba(236,72,153,.95)', .55 * s);
-      glow(pr.x + 6 * s, pr.y - h, 20 * s, 'rgba(34,211,238,.95)', .55 * s);
-    }
+    const pz = ((i * 195 - S.time * (150 + P.speed * 780)) % 975 + 975) % 975;
+    const pr = project(i % 2 ? .42 : -.42, pz), s = 1 - pr.scale;
+    if (s > .14) drawWetPuddle(pr.x, pr.y, clamp(W * .28 * s, 22, W * .30), i);
   }
   ctx.restore();
+
+  /* 3. Real 3D metallic highway guardrails + embedded perspective reflectors (replaces flat neon sticks!) */
+  [-1, 1].forEach(side => {
+    /* Metallic rail beam */
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    for (let i = 0; i < segs.length; i++) {
+      const p = segs[i].p, s = 1 - p.scale;
+      const rx = p.cx + side * p.roadHalf * 1.07, ry = p.y - 6 * s;
+      if (i === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+    }
+    ctx.stroke();
+    /* Top specular highlight on brushed steel guardrail */
+    ctx.strokeStyle = 'rgba(226,232,240,.55)'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i < segs.length; i++) {
+      const p = segs[i].p, s = 1 - p.scale;
+      const rx = p.cx + side * p.roadHalf * 1.07, ry = p.y - 8 * s;
+      if (i === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+    }
+    ctx.stroke();
+    /* Embedded glowing guardrail reflector studs rushing past */
+    for (let i = 0; i < segs.length; i += 3) {
+      const p = segs[i].p, s = 1 - p.scale;
+      if (s < .10) continue;
+      const rx = p.cx + side * p.roadHalf * 1.06, ry = p.y - 6 * s;
+      ctx.fillStyle = side < 0 ? '#f472b6' : '#38bdf8';
+      ctx.fillRect(rx - 2 * s, ry - 1.5 * s, 4 * s, 3 * s);
+    }
+  });
+
+  /* 4. Overhead illuminated futuristic bridge light-arches sweeping over the highway at speed */
+  for (let i = 0; i < 3; i++) {
+    const gz = ((i * 340 - S.time * (180 + P.speed * 1020)) % 1020 + 1020) % 1020;
+    const pl = project(-1.12, gz), pr = project(1.12, gz), s = 1 - pl.scale;
+    if (s > .10 && s < .92) {
+      const archH = clamp(H * .24 * s, 14, H * .30);
+      ctx.save();
+      ctx.globalAlpha = clamp(s * 1.35, 0, .92);
+      /* Brushed dark steel gantry arch */
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = Math.max(2, 8 * s);
+      ctx.beginPath();
+      ctx.moveTo(pl.x, pl.y); ctx.lineTo(pl.x, pl.y - archH * .72);
+      ctx.quadraticCurveTo((pl.x + pr.x) / 2, pl.y - archH * 1.15, pr.x, pr.y - archH * .72);
+      ctx.lineTo(pr.x, pr.y); ctx.stroke();
+      /* Subtle glowing amber/cyan overhead LED strip inside the arch */
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(251,191,36,.85)' : 'rgba(56,189,248,.85)';
+      ctx.lineWidth = Math.max(1, 2.6 * s);
+      ctx.beginPath();
+      ctx.moveTo(pl.x + 3 * s, pl.y - archH * .72);
+      ctx.quadraticCurveTo((pl.x + pr.x) / 2, pl.y - archH * 1.10, pr.x - 3 * s, pr.y - archH * .72);
+      ctx.stroke();
+      /* Soft overhead light pool on wet asphalt beneath the arch */
+      glow((pl.x + pr.x) / 2, pl.y, (pr.x - pl.x) * .36, i % 2 === 0 ? 'rgba(251,191,36,.35)' : 'rgba(56,189,248,.35)', .18 * s);
+      ctx.restore();
+    }
+  }
 }
 
 function drawWetPuddle(x, y, w, idx){
-  const h = w * .24;
+  const h = w * .22;
   ctx.save();
-  const pg = ctx.createRadialGradient(x, y, 0, x, y, w * .58);
-  pg.addColorStop(0, idx % 2 ? 'rgba(34,211,238,.24)' : 'rgba(236,72,153,.24)');
-  pg.addColorStop(.55, 'rgba(245,158,11,.10)');
+  const pg = ctx.createRadialGradient(x, y, 0, x, y, w * .56);
+  pg.addColorStop(0, idx % 2 ? 'rgba(56,189,248,.18)' : 'rgba(236,72,153,.16)');
+  pg.addColorStop(.6, 'rgba(15,23,42,.15)');
   pg.addColorStop(1, 'transparent');
   ctx.fillStyle = pg;
-  ctx.beginPath(); ctx.ellipse(x, y, w * .58, h * .58, 0, 0, 7); ctx.fill();
-  /* Animated raindrop ripple rings inside the puddle */
-  ctx.strokeStyle = 'rgba(186,230,253,.32)';
-  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(x, y, w * .56, h * .56, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(186,230,253,.28)'; ctx.lineWidth = 1;
   for (let r = 0; r < 2; r++) {
-    const p = ((S.time * .7 + r * .5 + idx * .2) % 1);
-    ctx.globalAlpha = .38 * (1 - p);
+    const p = ((S.time * .75 + r * .5 + idx * .2) % 1);
+    ctx.globalAlpha = .34 * (1 - p);
     ctx.beginPath();
-    ctx.ellipse(x + (r - .5) * w * .22, y, w * .08 + w * .24 * p, h * .08 + h * .24 * p, 0, 0, 7);
+    ctx.ellipse(x + (r - .5) * w * .20, y, w * .07 + w * .22 * p, h * .07 + h * .22 * p, 0, 0, 7);
     ctx.stroke();
   }
   ctx.restore();
 }
 
-/* Draw pre-rendered glossy vehicle sprite + live wet asphalt reflection + chrome/paint specular + taillight bloom */
+/* Grounded Photoreal Vehicle Renderer: AO shadow + wet ripple reflection + taillight asphalt pool + specular + chrome */
 function drawGlossyCar(imgKey, x, y, w, opts = {}){
   const img = artReady(imgKey);
   if (!img) return;
@@ -1116,50 +1328,61 @@ function drawGlossyCar(imgKey, x, y, w, opts = {}){
   ctx.translate(x, y);
   ctx.rotate(lean);
 
-  /* 1. Wet asphalt mirrored reflection directly under tires */
+  /* 1. Wet asphalt ripple-sliced mirrored reflection directly beneath tires */
   if (w > 34 && GFX.q >= .6) {
-    ctx.save();
-    ctx.globalAlpha = isHero ? .36 : .28;
-    ctx.translate(0, h * .06);
-    ctx.scale(flip ? -1 : 1, -.44);
-    ctx.drawImage(img, -w / 2, -h, w, h);
-    ctx.restore();
-    /* Soft wet reflection sheen streak under tires */
-    const rg = ctx.createRadialGradient(0, h * .08, 0, 0, h * .08, w * .52);
-    rg.addColorStop(0, isHero ? 'rgba(239,68,68,.26)' : 'rgba(236,72,153,.18)');
-    rg.addColorStop(.55, 'rgba(34,211,238,.12)');
-    rg.addColorStop(1, 'transparent');
-    ctx.fillStyle = rg;
-    ctx.beginPath(); ctx.ellipse(0, h * .08, w * .52, h * .16, 0, 0, 7); ctx.fill();
+    const strips = GFX.q >= .85 ? 5 : 3;
+    const refH = h * .38;
+    for (let i = 0; i < strips; i++) {
+      const sy = (i / strips) * refH;
+      const sh = refH / strips + 1;
+      const wave = Math.sin(S.time * 6 + i * 1.6 + x * .02) * (1.2 + i * .7);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(-w * .55, sy + 2, w * 1.10, sh); ctx.clip();
+      ctx.globalAlpha = (isHero ? .34 : .26) * (1 - i / strips);
+      ctx.translate(wave, 4);
+      ctx.scale(flip ? -1 : 1, -.38);
+      ctx.drawImage(img, -w / 2, -h, w, h);
+      ctx.restore();
+    }
+    /* Red taillight reflection pooling onto wet asphalt behind rear bumper */
+    const tailPoolA = (isHero ? .28 : .20) + brake * .28;
+    glow(-w * .32, h * .09, w * .26, 'rgba(255,40,60,.95)', tailPoolA);
+    glow(w * .32, h * .09, w * .26, 'rgba(255,40,60,.95)', tailPoolA);
   }
 
-  /* 2. Ground contact shadow */
-  ctx.fillStyle = 'rgba(0,0,0,.62)';
-  ctx.beginPath(); ctx.ellipse(0, -h * .02, w * .46, Math.max(5, h * .10), 0, 0, 7); ctx.fill();
+  /* 2. Multi-layered Ambient-Occlusion grounded contact shadow under chassis & tires */
+  const aoOuter = ctx.createRadialGradient(0, -h * .02, w * .12, 0, -h * .02, w * .56);
+  aoOuter.addColorStop(0, 'rgba(0,0,0,.92)');
+  aoOuter.addColorStop(.62, 'rgba(0,0,0,.62)');
+  aoOuter.addColorStop(1, 'transparent');
+  ctx.fillStyle = aoOuter;
+  ctx.beginPath(); ctx.ellipse(0, -h * .01, w * .56, Math.max(7, h * .14), 0, 0, 7); ctx.fill();
+  /* Deep under-chassis black core */
+  ctx.fillStyle = 'rgba(0,0,0,.88)';
+  ctx.beginPath(); ctx.ellipse(0, -h * .03, w * .42, Math.max(4, h * .07), 0, 0, 7); ctx.fill();
 
-  /* 3. Pre-rendered photorealistic glossy vehicle sprite */
+  /* 3. Pre-rendered perspective-matched photorealistic vehicle sprite */
   ctx.save();
   if (flip) ctx.scale(-1, 1);
   ctx.drawImage(img, -w / 2, -h, w, h);
   ctx.restore();
 
-  /* 4. Rolling neon specular highlight sweep across wet glossy paint */
+  /* 4. Rolling wet-paint neon specular highlight sweep */
   if (w > 46) {
-    paintSweep(-w * .44, -h * .92, w * .88, h * .78, S.time * .55 + x * .003, isHero ? .44 : .32);
+    paintSweep(-w * .44, -h * .90, w * .88, h * .76, S.time * .55 + x * .003, isHero ? .40 : .28);
   }
 
   /* 5. Real animated chrome glint on rear chrome bar & exhausts */
   if (w > 64) {
-    chromeGlint(-w * .36, -h * .52, w * .72, S.time * .85 + (isHero ? P.x : 0), isHero ? .85 : .55);
+    chromeGlint(-w * .36, -h * .50, w * .72, S.time * .85 + (isHero ? P.x : 0), isHero ? .80 : .50);
   }
 
   /* 6. Live glowing red LED taillight bloom (flares intensely on brake!) */
-  const tailAlpha = (isHero ? .42 : .30) + brake * .48;
-  const tailR = w * (isHero ? .22 + brake * .10 : .17);
+  const tailAlpha = (isHero ? .40 : .28) + brake * .48;
+  const tailR = w * (isHero ? .20 + brake * .10 : .15);
   glow(-w * .36, -h * .42, tailR, 'rgba(255,48,68,.98)', tailAlpha);
   glow(w * .36, -h * .42, tailR, 'rgba(255,48,68,.98)', tailAlpha);
 
-  /* 7. Battle damage scuffs & cracked glass overlay */
   if (damage > .15) {
     ctx.strokeStyle = 'rgba(2,6,23,.82)'; ctx.lineWidth = Math.max(1.5, w * .014);
     ctx.beginPath();
@@ -1169,25 +1392,24 @@ function drawGlossyCar(imgKey, x, y, w, opts = {}){
   ctx.restore();
 }
 
-/* Crisp arcade UI badge plate above rival cars showing Driver Name + KDU Balance */
 function drawDriverBadge(x, y, driver, w, dmg, isOff){
   if (w < 44) return;
-  const text = w > 72 ? driver.short + '  ' + Math.round(driver.kdu) + ' KDU' : driver.short;
+  const text = w > 66 ? driver.short + '  ' + Math.round(driver.kdu) + ' KDU' : driver.short;
   ctx.save();
-  ctx.font = '900 ' + clamp(w * .105, 10, 13) + 'px system-ui';
-  const tw = ctx.measureText(text).width + 18;
-  const bh = 20, bx = clamp(x - tw / 2, 10, W - tw - 10), cxBadge = bx + tw / 2, by = y - bh;
-  ctx.fillStyle = isOff ? 'rgba(153,27,27,.88)' : 'rgba(2,6,23,.82)';
+  ctx.font = '900 ' + clamp(w * .105, 10, 12) + 'px system-ui';
+  const tw = ctx.measureText(text).width + 16;
+  const bh = 19, bx = clamp(x - tw / 2, 10, W - tw - 10), cxBadge = bx + tw / 2, by = y - bh;
+  ctx.fillStyle = isOff ? 'rgba(153,27,27,.90)' : 'rgba(2,6,23,.86)';
   rr(bx, by, tw, bh, 999); ctx.fill();
   ctx.strokeStyle = isOff ? '#fca5a5' : 'rgba(251,191,36,.75)';
-  ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.lineWidth = 1.3; ctx.stroke();
   ctx.fillStyle = isOff ? '#fecaca' : '#fde68a';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(isOff ? driver.short + ' RUN OFF' : text, cxBadge, by + bh / 2 + .5);
+  ctx.fillText(isOff ? driver.short + ' WRECKED' : text, cxBadge, by + bh / 2 + .5);
   if (dmg > 0 && !isOff) {
     const hw = Math.min(w * .68, tw);
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; rr(x - hw / 2, by - 8, hw, 5, 3); ctx.fill();
-    ctx.fillStyle = dmg > .65 ? '#ef4444' : '#f59e0b'; rr(x - hw / 2, by - 8, hw * (1 - dmg), 5, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; rr(cxBadge - hw / 2, by - 7, hw, 5, 3); ctx.fill();
+    ctx.fillStyle = dmg > .65 ? '#ef4444' : '#f59e0b'; rr(cxBadge - hw / 2, by - 7, hw * (1 - dmg), 5, 3); ctx.fill();
   }
   ctx.restore();
 }
@@ -1197,53 +1419,52 @@ function drawDrive(){
   drawRoad();
 
   const L = layout();
-  const escW = clamp(W * .44, 160, 224);
-  const escX = W / 2 + P.x * W * .19;
-  const bounce = Math.sin(S.time * (12 + P.speed * 18)) * (1.2 + P.speed * 1.8);
-  const escBaseY = L.dashTop - 6 + bounce;
+  const escW = clamp(W * .42, 154, 214);
+  const escX = W / 2 + P.x * W * .18;
+  const bounce = Math.sin(S.time * (12 + P.speed * 18)) * (1.1 + P.speed * 1.6);
+  const escBaseY = L.dashTop - 8 + bounce;
 
-  /* Forward white LED headlight cones from Rich's Escalade sweeping across the wet road */
+  /* Volumetric white LED headlight beams sweeping forward across the wet asphalt */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   [-1, 1].forEach(s => {
-    const hx = escX + s * escW * .30, hy = escBaseY - escW * .32;
-    const g = ctx.createLinearGradient(0, hy, 0, H * .445);
-    g.addColorStop(0, 'rgba(224,242,254,.26)');
-    g.addColorStop(.55, 'rgba(186,230,253,.10)');
+    const hx = escX + s * escW * .28, hy = escBaseY - escW * .28;
+    const g = ctx.createLinearGradient(0, hy, 0, H * .44);
+    g.addColorStop(0, 'rgba(224,242,254,.30)');
+    g.addColorStop(.50, 'rgba(186,230,253,.11)');
     g.addColorStop(1, 'transparent');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(hx - 10, hy);
-    ctx.lineTo(W / 2 + s * W * .04 - P.x * 24, H * .45);
-    ctx.lineTo(W / 2 + s * W * .30 - P.x * 24, H * .45);
+    ctx.lineTo(W / 2 + s * W * .03 - P.x * 22, H * .44);
+    ctx.lineTo(W / 2 + s * W * .28 - P.x * 22, H * .44);
     ctx.lineTo(hx + 10, hy);
     ctx.closePath();
     ctx.fill();
   });
   ctx.restore();
 
-  /* Depth-sorted rival cars & botanical/KDU pickups */
+  /* Depth-sorted straight-rear rival cars & botanical/KDU pickups */
   const items = [...traffic.map(c => ({ z: c.z, k: 'car', o: c })), ...pickups.map(p => ({ z: p.z, k: 'pick', o: p }))].sort((a, b) => b.z - a.z);
   items.forEach(it => {
     const pr = project(it.o.lane, it.z);
     const s = 1 - pr.scale;
     if (it.k === 'car') {
       const isTank = it.o.driver.name === 'TANK';
-      const w = clamp(W * (isTank ? .34 : .27) * s, 14, W * (isTank ? .38 : .31));
+      const w = clamp(W * (isTank ? .33 : .26) * s, 14, W * (isTank ? .36 : .29));
       const dmg = 1 - it.o.hp / it.o.maxHp;
-      const key = DRIVER_CAR_ART[it.o.driver.name] || 'rivalOzone';
-      const flip = it.o.lane < P.x;
-      drawGlossyCar(key, pr.x, pr.y + w * .12, w, {
-        lean: Math.sin(it.o.wob) * .018 + (it.o.spin || 0),
-        flip, damage: dmg, brake: it.o.hitCd > 0 ? .6 : 0
+      const key = DRIVER_REAR_ART[it.o.driver.name] || 'rivalOzoneRear';
+      drawGlossyCar(key, pr.x, pr.y + w * .10, w, {
+        lean: Math.sin(it.o.wob) * .016 + (it.o.spin || 0),
+        damage: dmg, brake: it.o.hitCd > 0 ? .65 : 0
       });
       const img = artReady(key);
-      const carH = img ? w * (img.naturalHeight / img.naturalWidth) : w * .65;
-      drawDriverBadge(pr.x, pr.y + w * .12 - carH - 6, it.o.driver, w, dmg, it.o.state === 'off');
+      const carH = img ? w * (img.naturalHeight / img.naturalWidth) : w * .62;
+      drawDriverBadge(pr.x, pr.y + w * .10 - carH - 5, it.o.driver, w, dmg, it.o.state === 'off');
     } else {
-      const r = clamp(28 * s, 4, 32), bob = Math.sin(it.o.spin) * r * .18;
+      const r = clamp(24 * s, 4, 28), bob = Math.sin(it.o.spin) * r * .18;
       ctx.save(); ctx.translate(pr.x, pr.y - r + bob);
-      ctx.shadowBlur = 18; ctx.shadowColor = it.o.type === 'jar' ? '#34d399' : '#38bdf8';
+      ctx.shadowBlur = 16; ctx.shadowColor = it.o.type === 'jar' ? '#34d399' : '#38bdf8';
       if (it.o.type === 'jar') {
         ctx.fillStyle = '#065f46'; rr(-r * .55, -r * .8, r * 1.1, r * 1.6, r * .25); ctx.fill();
         ctx.fillStyle = '#a7f3d0'; rr(-r * .42, -r * .62, r * .84, r * .5, r * .15); ctx.fill();
@@ -1251,7 +1472,7 @@ function drawDrive(){
       } else {
         ctx.rotate(Math.sin(it.o.spin) * .35);
         ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(0, 0, r * .72, 0, 7); ctx.fill();
-        ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.font = '900 ' + r + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('K', 0, 1);
       }
@@ -1261,7 +1482,7 @@ function drawDrive(){
 
   /* Damage smoke */
   smoke.forEach(sm => {
-    const pr = project(sm.lane, sm.z), ss = 1 - pr.scale, r = clamp(W * .10 * ss * sm.size, 4, 42) * (1.25 - sm.t * .25);
+    const pr = project(sm.lane, sm.z), ss = 1 - pr.scale, r = clamp(W * .10 * ss * sm.size, 4, 40) * (1.25 - sm.t * .25);
     if (r > 3) {
       ctx.save(); ctx.globalAlpha = clamp(sm.t * .42, 0, .42); ctx.fillStyle = '#94a3b8';
       ctx.beginPath(); ctx.arc(pr.x, pr.y - r * .7 - sm.rise * 34, r, 0, 7);
@@ -1277,12 +1498,9 @@ function drawDrive(){
     ctx.restore();
   });
 
-  /* HERO BLACK-ON-BLACK ESCALADE (Full photorealistic chase-cam sprite!) */
-  const hardSteer = Math.abs(P.steer) > .52;
-  const heroKey = hardSteer ? 'escRear3q' : 'escRear';
-  drawGlossyCar(heroKey, escX, escBaseY, hardSteer ? escW * 1.06 : escW, {
+  /* HERO BLACK-ON-BLACK ESCALADE (Grounded dead-center rear chase-cam!) */
+  drawGlossyCar('escRear', escX, escBaseY, escW, {
     lean: P.lean * .055,
-    flip: hardSteer && P.steer > 0,
     brake: P.brake,
     damage: clamp((100 - S.armor) / 100, 0, .9),
     isHero: true
@@ -1293,11 +1511,11 @@ function drawDrive(){
 }
 
 function drawRain(){
-  ctx.strokeStyle = 'rgba(186,230,253,.36)'; ctx.lineWidth = 1.2;
+  ctx.strokeStyle = 'rgba(186,230,253,.34)'; ctx.lineWidth = 1.15;
   ctx.beginPath();
   rain.forEach(r => {
     const x = r.x * W, y = r.y * H;
-    ctx.moveTo(x, y); ctx.lineTo(x - 5 * r.s, y + 16 * r.s);
+    ctx.moveTo(x, y); ctx.lineTo(x - 4.5 * r.s, y + 15 * r.s);
   });
   ctx.stroke();
 }
@@ -1305,7 +1523,6 @@ function drawRain(){
 /* Luxury Black-Leather + Real-Chrome Escalade Dashboard (LOCKED controls geometry!) */
 function drawCockpit(){
   const L = layout();
-  /* Sculpted luxury leather dashboard panel */
   const g = ctx.createLinearGradient(0, L.dashTop, 0, H);
   g.addColorStop(0, 'rgba(15,23,42,.96)');
   g.addColorStop(.18, 'rgba(8,12,24,.98)');
@@ -1316,7 +1533,6 @@ function drawCockpit(){
   ctx.quadraticCurveTo(W / 2, L.dashTop - 14, W, L.dashTop + 18);
   ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
 
-  /* Ambient LED chrome trim piping along dash crown */
   const trimG = ctx.createLinearGradient(0, 0, W, 0);
   trimG.addColorStop(0, '#ec4899'); trimG.addColorStop(.5, '#fbbf24'); trimG.addColorStop(1, '#22d3ee');
   ctx.strokeStyle = trimG; ctx.lineWidth = 2.4;
@@ -1329,21 +1545,17 @@ function drawCockpit(){
   const wg = ctx.createLinearGradient(-L.wheelR, -L.wheelR, L.wheelR, L.wheelR);
   wg.addColorStop(0, '#475569'); wg.addColorStop(.35, '#0f172a'); wg.addColorStop(.65, '#020617'); wg.addColorStop(1, '#64748b');
   ctx.strokeStyle = wg; ctx.beginPath(); ctx.arc(0, 0, L.wheelR, 0, 7); ctx.stroke();
-  /* Inner brushed chrome ring */
   ctx.shadowBlur = 0;
   ctx.strokeStyle = 'rgba(226,232,240,.45)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(0, 0, L.wheelR - clamp(L.wheelR * .09, 6, 10), 0, 7); ctx.stroke();
-  /* Gold 12-o'clock top center marker */
   ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(0, 0, L.wheelR, -Math.PI / 2 - .22, -Math.PI / 2 + .22); ctx.stroke();
-  /* Brushed chrome spokes */
   const spokeG = ctx.createLinearGradient(-L.wheelR, 0, L.wheelR, 0);
   spokeG.addColorStop(0, '#334155'); spokeG.addColorStop(.5, '#e2e8f0'); spokeG.addColorStop(1, '#1e293b');
   ctx.strokeStyle = spokeG; ctx.lineWidth = clamp(L.wheelR * .12, 9, 15);
   [-2.55, -.59, Math.PI / 2].forEach(a => {
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * L.wheelR * .90, Math.sin(a) * L.wheelR * .90); ctx.stroke();
   });
-  /* Luxury center hub with Rebella gold crest */
   const hubG = ctx.createRadialGradient(-4, -4, 2, 0, 0, L.wheelR * .32);
   hubG.addColorStop(0, '#334155'); hubG.addColorStop(1, '#020617');
   ctx.fillStyle = hubG; ctx.beginPath(); ctx.arc(0, 0, L.wheelR * .31, 0, 7); ctx.fill();
@@ -1352,7 +1564,6 @@ function drawCockpit(){
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('R', 0, 1);
   ctx.restore();
 
-  /* Thumb on top hint arc */
   if (S.time < 7 || wheelPointer) {
     ctx.strokeStyle = wheelPointer ? 'rgba(74,222,128,.95)' : 'rgba(74,222,128,.55)';
     ctx.lineWidth = 6; ctx.lineCap = 'round';
@@ -1361,7 +1572,6 @@ function drawCockpit(){
     ctx.fillText('THUMB ON TOP', L.wheelX, L.wheelY - L.wheelR - 22);
   }
 
-  /* Center luxury digital gauge cluster: GEAR, MPH, KDU, ARMOR, RPM bar */
   const cx = W * .525;
   ctx.textAlign = 'center';
   ctx.fillStyle = S.flash > 0 ? '#a3e635' : '#fbbf24';
@@ -1384,7 +1594,6 @@ function drawCockpit(){
   rpmG.addColorStop(0, '#22d3ee'); rpmG.addColorStop(.75, '#f59e0b'); rpmG.addColorStop(1, '#ef4444');
   ctx.fillStyle = rpmG; rr(bx, by, bw * clamp(P.rpm, 0, 1), 7, 4); ctx.fill();
 
-  /* Right-thumb cluster: SHIFT +, SHIFT -, BRAKE, GAS (exact locked bounds) */
   const prompt = P.gas > .25 && P.rpm > .82 && P.gear < 5 && Math.sin(S.time * 9) > -.25;
   [[L.shiftX, 'SHIFT +', prompt], [L.shiftX + L.shiftW / 2 + 4, 'SHIFT -', false]].forEach(([x, label, hot]) => {
     const w = L.shiftW / 2 - 4;
@@ -1396,7 +1605,6 @@ function drawCockpit(){
     ctx.fillText(label, x + w / 2, L.shiftY + L.shiftH / 2 + 5);
   });
 
-  /* BRAKE pedal */
   ctx.save(); ctx.translate(L.brakeX + L.brakeW / 2, L.pedalY + L.pedalH / 2); ctx.rotate(-.03);
   const bg = ctx.createLinearGradient(0, -L.pedalH / 2, 0, L.pedalH / 2);
   bg.addColorStop(0, P.brake > .1 ? '#991b1b' : '#1f2937'); bg.addColorStop(1, P.brake > .1 ? '#dc2626' : '#090e1a');
@@ -1409,7 +1617,6 @@ function drawCockpit(){
   ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .034, 12, 16) + 'px system-ui'; ctx.fillText('BRAKE', 0, L.pedalH * .40);
   ctx.restore();
 
-  /* GAS pedal */
   ctx.save(); ctx.translate(L.gasX + L.gasW / 2, L.pedalY + L.pedalH / 2); ctx.rotate(.03); ctx.scale(1, 1 - P.gas * .035);
   if (P.gas > .08) glow(0, 0, L.gasW * .85, 'rgba(74,222,128,.8)', .35 * P.gas);
   const gg = ctx.createLinearGradient(0, -L.pedalH / 2, 0, L.pedalH / 2);
@@ -1425,174 +1632,218 @@ function drawCockpit(){
   ctx.restore();
 
   if (prompt) { ctx.fillStyle = '#fde68a'; ctx.font = '900 16px system-ui'; ctx.fillText('SHIFT!', cx, L.dashTop - 16); }
-
-  /* Glossy photorealistic Ruch bearded dragon perched cleanly on left dash */
   drawRuch(34, L.dashTop + 14, 1.0);
 }
 
 function drawRuch(x, y, s = 1){
   const im = artReady('ruch');
   if (im) {
-    const h = 68 * s, w = h * (im.naturalWidth / im.naturalHeight);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.drawImage(im, -w / 2, -h * .85, w, h);
-    ctx.restore();
-    return;
+    const h = 66 * s, w = h * (im.naturalWidth / im.naturalHeight);
+    ctx.save(); ctx.translate(x, y); ctx.drawImage(im, -w / 2, -h * .85, w, h); ctx.restore();
   }
 }
 
-/* Escalade vs Everybody Derby Arena */
-function drawDerby(){
-  const L = layout();
-  /* Mirror-wet futuristic rooftop plaza */
-  const bg = artReady('bridgeBg');
-  ctx.fillStyle = '#050816'; ctx.fillRect(0, 0, W, H);
-  if (bg) {
-    ctx.save(); ctx.globalAlpha = .28;
-    drawCoverImage(bg, 0, 0, W, L.dashTop, 0);
-    ctx.restore();
-  }
-  const ag = ctx.createRadialGradient(W / 2, L.dashTop * .48, 30, W / 2, L.dashTop * .48, W * .75);
-  ag.addColorStop(0, 'rgba(15,23,42,.72)'); ag.addColorStop(1, 'rgba(2,6,23,.94)');
-  ctx.fillStyle = ag; ctx.fillRect(0, 0, W, L.dashTop);
-
-  /* Glowing neon arena perimeter */
-  ctx.strokeStyle = 'rgba(236,72,153,.75)'; ctx.lineWidth = 3;
-  rr(18, 102, W - 36, L.dashTop - 118, 22); ctx.stroke();
-  ctx.strokeStyle = 'rgba(34,211,238,.22)'; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.arc(W / 2, (102 + L.dashTop - 16) / 2, W * .28, 0, 7); ctx.stroke();
-
-  /* Wet puddles on arena floor */
-  drawWetPuddle(W * .28, H * .34, W * .32, 0);
-  drawWetPuddle(W * .72, H * .52, W * .34, 1);
-
-  /* Rival vehicles */
-  D.rivals.forEach(r => {
-    if (r.hp <= 0 && r.state !== 'off') return;
-    const key = DRIVER_CAR_ART[r.driver.name] || 'rivalShock';
-    drawGlossyCar(key, r.x, r.y + 22, 92, { lean: Math.sin(r.t * 3) * .04 + (r.state === 'off' ? r.angle : 0), damage: 1 - r.hp / r.maxHp });
-    drawDriverBadge(r.x, r.y - 42, r.driver, 96, 1 - r.hp / r.maxHp, r.state === 'off');
-  });
-
-  /* Hero top-down glossy black-on-black Escalade */
-  const escTop = artReady('escTop');
+/* Helper to draw strict 90-degree top-down glossy vehicle with shadow, headlights & taillights */
+function drawTopDownVehicle(imgKey, x, y, angle, w, isHero){
+  const im = artReady(imgKey);
+  if (!im) return;
+  const h = w * (im.naturalHeight / im.naturalWidth);
   ctx.save();
-  ctx.translate(D.x, D.y);
-  ctx.rotate(D.angle + Math.PI / 2);
-  /* Headlight cones */
+  ctx.translate(x, y);
+  ctx.rotate(angle + Math.PI / 2);
+
+  /* Headlight beams illuminating the wet rooftop deck */
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  [-16, 16].forEach(ox => {
-    const hg = ctx.createLinearGradient(0, -48, 0, -145);
-    hg.addColorStop(0, 'rgba(224,242,254,.45)'); hg.addColorStop(1, 'transparent');
-    ctx.fillStyle = hg; ctx.beginPath(); ctx.moveTo(ox - 5, -46); ctx.lineTo(ox - 24, -145); ctx.lineTo(ox + 24, -145); ctx.lineTo(ox + 5, -46); ctx.closePath(); ctx.fill();
+  const beamLen = isHero ? 145 : 95;
+  [-w * .28, w * .28].forEach(ox => {
+    const hg = ctx.createLinearGradient(0, -h * .44, 0, -h * .44 - beamLen);
+    hg.addColorStop(0, isHero ? 'rgba(224,242,254,.50)' : 'rgba(254,249,195,.32)');
+    hg.addColorStop(1, 'transparent');
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.moveTo(ox - 5, -h * .44); ctx.lineTo(ox - 24, -h * .44 - beamLen);
+    ctx.lineTo(ox + 24, -h * .44 - beamLen); ctx.lineTo(ox + 5, -h * .44);
+    ctx.closePath(); ctx.fill();
   });
   ctx.restore();
-  if (escTop) {
-    const w = 64, h = w * (escTop.naturalHeight / escTop.naturalWidth);
-    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.ellipse(4, 6, w * .52, h * .48, 0, 0, 7); ctx.fill();
-    ctx.drawImage(escTop, -w / 2, -h / 2, w, h);
-    paintSweep(-w / 2, -h / 2, w, h, S.time * .7, .40);
+
+  /* Grounded drop shadow on the wet concrete deck */
+  ctx.fillStyle = 'rgba(0,0,0,.72)';
+  ctx.beginPath(); ctx.ellipse(5, 7, w * .56, h * .50, 0, 0, 7); ctx.fill();
+
+  ctx.drawImage(im, -w / 2, -h / 2, w, h);
+  paintSweep(-w / 2, -h / 2, w, h, S.time * .7 + x * .01, isHero ? .38 : .26);
+
+  /* Red taillight glow */
+  glow(-w * .26, h * .46, w * .24, 'rgba(255,48,68,.95)', .34);
+  glow(w * .26, h * .46, w * .24, 'rgba(255,48,68,.95)', .34);
+  ctx.restore();
+}
+
+/* Escalade vs Everybody: Clear, Perspective-Matched Rooftop Demolition Derby */
+function drawDerby(){
+  const L = layout();
+  const dbg = artReady('derbyBg');
+  ctx.fillStyle = '#050814'; ctx.fillRect(0, 0, W, H);
+  if (dbg) {
+    drawCoverImage(dbg, 0, 94, W, L.dashTop - 86, 0, .5);
   }
+
+  /* Persistent wet tire skid marks on the deck */
+  skids.forEach(sk => {
+    ctx.save(); ctx.translate(sk.x, sk.y); ctx.rotate(sk.a + Math.PI / 2);
+    ctx.globalAlpha = clamp(sk.t * .14, 0, .35);
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(-16, -6, 6, 12); ctx.fillRect(10, -6, 6, 12);
+    ctx.restore();
+  });
+
+  /* Perspective-matched TOP-DOWN Rival Cars + Clear HP & KDU Badges */
+  D.rivals.forEach(r => {
+    if (r.hp <= 0 && r.state !== 'off') return;
+    const key = DRIVER_TOP_ART[r.driver.name] || 'rivalShockTop';
+    drawTopDownVehicle(key, r.x, r.y, r.angle, 44, false);
+    drawDriverBadge(r.x, r.y - 54, r.driver, 86, 1 - r.hp / r.maxHp, r.state === 'off');
+  });
+
+  /* Rich's TOP-DOWN Black-on-Black Escalade */
+  drawTopDownVehicle('escTop', D.x, D.y, D.angle, 50, true);
+
+  /* Unmistakable Objective Banner: SMASH RIVALS X / 4 + RAM SPEED INDICATOR */
+  const wrecked = D.rivals.filter(r => r.hp <= 0).length;
+  const speedReady = Math.hypot(D.vx, D.vy) > 95;
+  const ruchEl = $('ruch');
+  const banY = Math.max(106, (ruchEl ? Math.ceil(ruchEl.getBoundingClientRect().bottom) + 6 : 106));
+  ctx.save();
+  const bw = clamp(W * .88, 280, 360), bx = (W - bw) / 2;
+  ctx.fillStyle = 'rgba(2,6,23,.86)'; rr(bx, banY, bw, 28, 999); ctx.fill();
+  ctx.strokeStyle = speedReady ? '#4ade80' : '#fbbf24'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.font = '900 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fde68a';
+  ctx.fillText('SMASH RIVALS: ' + wrecked + ' / 4   |   ' + (speedReady ? 'RAM SPEED READY!' : 'HOLD GAS TO RAM!'), W / 2, banY + 14.5);
   ctx.restore();
 
   drawRain();
   drawCockpit();
 }
 
-/* Road Rage Side-by-Side Street Fight */
+/* Road Rage Side-by-Side Street Fight: 6-Button Fast Arcade Combat */
 function drawFight(){
-  const ground = H * .75;
-  /* Full-bleed futuristic rain-slick neon street backdrop */
+  const ground = H * .72;
   const fbg = artReady('fightBg');
-  if (fbg) {
-    drawCoverImage(fbg, 0, 0, W, H, 0);
-  } else {
-    ctx.fillStyle = '#050816'; ctx.fillRect(0, 0, W, H);
-  }
-  /* Subtle dark gradient behind HUD & fight pads for crisp contrast */
-  const topG = ctx.createLinearGradient(0, 0, 0, 195);
-  topG.addColorStop(0, 'rgba(2,6,23,.82)'); topG.addColorStop(1, 'transparent');
-  ctx.fillStyle = topG; ctx.fillRect(0, 0, W, 195);
-  const botG = ctx.createLinearGradient(0, H * .72, 0, H);
-  botG.addColorStop(0, 'transparent'); botG.addColorStop(.45, 'rgba(2,6,23,.76)'); botG.addColorStop(1, 'rgba(2,6,23,.95)');
-  ctx.fillStyle = botG; ctx.fillRect(0, H * .72, W, H * .28);
+  if (fbg) drawCoverImage(fbg, 0, 0, W, H, 0, .5);
+  else { ctx.fillStyle = '#050816'; ctx.fillRect(0, 0, W, H); }
 
-  /* Rich's photorealistic side-profile Escalade parked left, headlights illuminating the wet street! */
+  const topG = ctx.createLinearGradient(0, 0, 0, 195);
+  topG.addColorStop(0, 'rgba(2,6,23,.84)'); topG.addColorStop(1, 'transparent');
+  ctx.fillStyle = topG; ctx.fillRect(0, 0, W, 195);
+  const botG = ctx.createLinearGradient(0, H * .70, 0, H);
+  botG.addColorStop(0, 'transparent'); botG.addColorStop(.30, 'rgba(2,6,23,.82)'); botG.addColorStop(1, 'rgba(2,6,23,.98)');
+  ctx.fillStyle = botG; ctx.fillRect(0, H * .70, W, H * .30);
+
+  /* Special move dramatic golden flash */
+  if (F.specialFlash > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(251,191,36,' + (F.specialFlash * .45) + ')';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  /* Rich's grounded side-profile Escalade parked left */
   const escSide = artReady('escSide');
   if (escSide) {
-    const sw = clamp(W * .56, 190, 260), sh = sw * (escSide.naturalHeight / escSide.naturalWidth);
-    const sx = W * .15, sy = ground - 10;
-    /* Headlight beam shining right across the rain-slick street onto the fighters */
+    const sw = clamp(W * .54, 184, 248), sh = sw * (escSide.naturalHeight / escSide.naturalWidth);
+    const sx = W * .15, sy = ground - 8;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const beam = ctx.createLinearGradient(sx + sw * .44, sy - sh * .36, W * .75, sy - sh * .15);
-    beam.addColorStop(0, 'rgba(224,242,254,.42)'); beam.addColorStop(1, 'transparent');
+    beam.addColorStop(0, 'rgba(224,242,254,.38)'); beam.addColorStop(1, 'transparent');
     ctx.fillStyle = beam;
-    ctx.beginPath(); ctx.moveTo(sx + sw * .44, sy - sh * .42); ctx.lineTo(W * .78, sy - sh * .62); ctx.lineTo(W * .78, sy + 18); ctx.lineTo(sx + sw * .44, sy - sh * .24); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(sx + sw * .44, sy - sh * .42); ctx.lineTo(W * .76, sy - sh * .60); ctx.lineTo(W * .76, sy + 14); ctx.lineTo(sx + sw * .44, sy - sh * .24); ctx.closePath(); ctx.fill();
     ctx.restore();
-    /* Wet street reflection of Escalade */
-    ctx.save(); ctx.globalAlpha = .28; ctx.translate(sx, sy + 6); ctx.scale(1, -.45);
+    /* Grounded contact shadow & wet reflection */
+    ctx.fillStyle = 'rgba(0,0,0,.78)';
+    ctx.beginPath(); ctx.ellipse(sx, sy - 2, sw * .48, 10, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.globalAlpha = .26; ctx.translate(sx, sy + 5); ctx.scale(1, -.42);
     ctx.drawImage(escSide, -sw / 2, -sh, sw, sh); ctx.restore();
     ctx.drawImage(escSide, sx - sw / 2, sy - sh, sw, sh);
-    glow(sx + sw * .45, sy - sh * .34, 24, 'rgba(224,242,254,.95)', .55);
-    glow(sx - sw * .45, sy - sh * .42, 20, 'rgba(255,48,68,.95)', .50);
-    /* Ruch perched cheering on the Escalade roof/hood clear of Rich */
-    drawRuch(sx - sw * .16, sy - sh * .84, .88);
+    glow(sx + sw * .45, sy - sh * .34, 22, 'rgba(224,242,254,.95)', .52);
+    glow(sx - sw * .45, sy - sh * .42, 18, 'rgba(255,48,68,.95)', .48);
+    drawRuch(sx - sw * .16, sy - sh * .84, .84);
   }
 
-  /* Rival's glossy vehicle parked on the right */
-  const rivalKey = DRIVER_CAR_ART[F.foe.name] || 'rivalTank';
-  drawGlossyCar(rivalKey, W * .87, ground - 10, clamp(W * .42, 145, 205), { flip: true });
+  /* Rival's grounded vehicle parked right */
+  const rivalKey = DRIVER_FIGHT_CAR[F.foe.name] || 'rivalTankSide';
+  drawGlossyCar(rivalKey, W * .87, ground - 8, clamp(W * .40, 140, 194), { flip: true });
 
-  /* Real side-profile fighter sprites + wet street puddle reflections */
-  const spriteH = clamp(H * .38, 235, 340);
+  /* Real side-profile fighter sprites + wet puddle reflections */
+  const spriteH = clamp(H * .355, 220, 315);
   const foeKey = ART_KEY[F.foe.name] || 'tank';
-  const foeH = spriteH * (F.foe.tag === 'tank' ? 1.15 : 1);
+  const foeH = spriteH * (F.foe.tag === 'tank' ? 1.14 : 1);
   const richPose = F.richPose || 'stance', foePose = F.foePose || 'stance';
 
   drawSpriteReflection('rich', richPose, W * F.richX, ground, spriteH, false);
   drawSpriteReflection(foeKey, foePose, W * F.foeX, ground, foeH, true);
 
-  /* Rain ripples on wet street foreground */
-  ctx.save(); ctx.strokeStyle = 'rgba(186,230,253,.28)'; ctx.lineWidth = 1;
+  ctx.save(); ctx.strokeStyle = 'rgba(186,230,253,.26)'; ctx.lineWidth = 1;
   for (let i = 0; i < 4; i++) {
-    ctx.beginPath(); ctx.ellipse(W * (.22 + i * .19), ground + 18 + i * 7, 38 + Math.sin(S.time * 3 + i) * 7, 6, 0, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(W * (.22 + i * .19), ground + 15 + i * 6, 36 + Math.sin(S.time * 3 + i) * 7, 5, 0, 0, 7); ctx.stroke();
   }
   ctx.restore();
 
-  drawSprite('rich', richPose, W * F.richX, ground, spriteH, false);
+  drawSprite('rich', richPose, W * F.richX, ground, spriteH, false, F.dodgeT > 0 ? .65 : 1);
   drawSprite(foeKey, foePose, W * F.foeX, ground, foeH, true);
 
-  /* Hit impact glow flash */
-  if (F.richAnim > .16) glow(W * F.foeX, ground - foeH * .58, 65, 'rgba(251,191,36,.95)', .65);
-  if (F.foeAnim > .16) glow(W * F.richX, ground - spriteH * .58, 60, F.block ? 'rgba(56,189,248,.9)' : 'rgba(239,68,68,.9)', .55);
+  if (F.richAnim > .12) glow(W * F.foeX, ground - foeH * .58, 68, 'rgba(251,191,36,.95)', .68);
+  if (F.foeAnim > .12) glow(W * F.richX, ground - spriteH * .58, 60, F.block ? 'rgba(56,189,248,.92)' : 'rgba(239,68,68,.92)', .58);
 
-  /* Sleek Arcade Fighting Health Bars + KDU Loot Stake positioned cleanly below Ruch caption */
+  /* Health Bars + Special Meter + KDU Stake cleanly below #ruch */
   const ruchEl = $('ruch');
-  const barY = Math.max(158, (ruchEl ? Math.ceil(ruchEl.getBoundingClientRect().bottom) + 8 : 158));
+  const barY = Math.max(118, (ruchEl ? Math.ceil(ruchEl.getBoundingClientRect().bottom) + 6 : 118));
   const barW = clamp(W * .44, 148, 184);
-  [[12, F.richHp, F.richMax || 380, 'RICH CHOCOLATE NUTS', '#22c55e'], [W - barW - 12, F.foeHp, F.foeMax, F.foe.name, '#ef4444']].forEach(([x, hp, max, label, c]) => {
-    ctx.fillStyle = 'rgba(2,6,23,.86)'; rr(x, barY, barW, 36, 10); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,.14)'; rr(x + 6, barY + 21, barW - 12, 9, 5); ctx.fill();
-    ctx.fillStyle = c; rr(x + 6, barY + 21, (barW - 12) * clamp(hp / max, 0, 1), 9, 5); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'left'; ctx.fillText(label, x + 7, barY + 14);
+  [[12, F.richHp, F.richMax, 'RICH CHOCOLATE NUTS', '#22c55e'], [W - barW - 12, F.foeHp, F.foeMax, F.foe.name, '#ef4444']].forEach(([x, hp, max, label, c]) => {
+    ctx.fillStyle = 'rgba(2,6,23,.88)'; rr(x, barY, barW, 34, 9); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; rr(x + 6, barY + 20, barW - 12, 8, 4); ctx.fill();
+    ctx.fillStyle = c; rr(x + 6, barY + 20, (barW - 12) * clamp(hp / max, 0, 1), 8, 4); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'left'; ctx.fillText(label, x + 7, barY + 13);
   });
-  ctx.fillStyle = '#fde68a'; ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText(F.foe.car + '  |  ' + F.foe.move, W / 2, barY + 52);
-  ctx.fillStyle = '#fef08a'; ctx.font = '900 13px system-ui';
-  ctx.fillText(F.foe.short + ' WALLET ' + Math.round(F.foe.kdu) + ' KDU' + (F.atRisk > 0 ? '  |  RICH AT RISK ' + F.atRisk + ' KDU' : ''), W / 2, barY + 69);
 
-  /* Locked Fight Pads: PUNCH, KICK, BLOCK */
-  const py = H * .80, ph = H * .145;
-  [['PUNCH', 12, W * .33, '#d97706', '#92400e'], ['KICK', W * .365, W * .30, '#e11d48', '#881337'], ['BLOCK', W * .68, W * .29, '#2563eb', '#1e3a8a']].forEach(([label, x, w, c1, c2]) => {
-    const pg = ctx.createLinearGradient(0, py, 0, py + ph);
-    pg.addColorStop(0, c1); pg.addColorStop(1, c2);
-    ctx.fillStyle = pg; rr(x, py, w, ph, 18); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .058, 20, 30) + 'px system-ui';
-    ctx.textAlign = 'center'; ctx.fillText(label, x + w / 2, py + ph / 2 + 8);
+  /* Special Charge Bar under Rich's HP */
+  ctx.fillStyle = 'rgba(2,6,23,.84)'; rr(12, barY + 38, barW, 11, 5); ctx.fill();
+  const spReady = F.special >= 100;
+  const spG = ctx.createLinearGradient(12, 0, 12 + barW, 0);
+  spG.addColorStop(0, '#a855f7'); spG.addColorStop(.6, '#ec4899'); spG.addColorStop(1, '#fde047');
+  ctx.fillStyle = spG; rr(14, barY + 40, (barW - 4) * clamp(F.special / 100, 0, 1), 7, 4); ctx.fill();
+  ctx.fillStyle = spReady ? '#fde047' : '#e9d5ff'; ctx.font = '900 9px system-ui'; ctx.textAlign = 'right';
+  ctx.fillText(spReady ? 'SPECIAL READY!' : 'SP ' + Math.round(F.special) + '%', 12 + barW - 4, barY + 47);
+
+  ctx.fillStyle = '#fef08a'; ctx.font = '900 12px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(F.foe.short + ' WALLET ' + Math.round(F.foe.kdu) + ' KDU' + (F.atRisk > 0 ? '  |  AT RISK ' + F.atRisk + ' KDU' : ''), W / 2, barY + 64);
+
+  /* 6-Button Arcade Fight Pad (2 rows x 3 columns) */
+  const FP = fightPadLayout();
+  FP.btns.forEach(b => {
+    const isSpec = b.id === 'special';
+    const ready = isSpec && F.special >= 100;
+    const active = (b.id === 'block' && F.block) || (b.id === 'dodge' && F.dodgeT > 0);
+    ctx.save();
+    if (ready) glow(b.x + b.w / 2, b.y + b.h / 2, b.w * .75, 'rgba(250,204,21,.95)', .38 + Math.sin(S.time * 10) * .15);
+    const pg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h);
+    pg.addColorStop(0, isSpec && !ready ? '#334155' : b.c1);
+    pg.addColorStop(1, isSpec && !ready ? '#0f172a' : b.c2);
+    ctx.fillStyle = pg; rr(b.x, b.y, b.w, b.h, 14); ctx.fill();
+    ctx.strokeStyle = ready ? '#fde047' : active ? '#67e8f9' : 'rgba(255,255,255,.38)';
+    ctx.lineWidth = ready || active ? 2.8 : 1.5; ctx.stroke();
+    ctx.fillStyle = isSpec && !ready ? '#94a3b8' : '#fff';
+    ctx.font = '900 ' + clamp(W * .046, 16, 21) + 'px system-ui';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h * .42);
+    ctx.fillStyle = ready ? '#fef08a' : 'rgba(255,255,255,.78)';
+    ctx.font = '800 10px system-ui';
+    ctx.fillText(isSpec ? (ready ? 'TAP NOW!' : Math.round(F.special) + '%') : b.sub, b.x + b.w / 2, b.y + b.h * .76);
+    ctx.restore();
   });
+
   drawRain();
 }
 
@@ -1602,16 +1853,16 @@ function drawLens(){
   const n = Math.floor(GFX.drops.length * GFX.q);
   for (let i = 0; i < n; i++) {
     const d = GFX.drops[i], yy = ((d.y + S.time * d.v) % 1) * H, xx = d.x * W + Math.sin(S.time + i) * 2;
-    const g = ctx.createRadialGradient(xx - d.r * .35, yy - d.r * .35, 0, xx, yy, d.r * 2.1);
-    g.addColorStop(0, 'rgba(255,255,255,.68)'); g.addColorStop(.35, 'rgba(186,230,253,.18)'); g.addColorStop(1, 'transparent');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(xx, yy, d.r * 1.9, 0, 7); ctx.fill();
+    const g = ctx.createRadialGradient(xx - d.r * .35, yy - d.r * .35, 0, xx, yy, d.r * 2.0);
+    g.addColorStop(0, 'rgba(255,255,255,.60)'); g.addColorStop(.35, 'rgba(186,230,253,.15)'); g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(xx, yy, d.r * 1.8, 0, 7); ctx.fill();
   }
   ctx.restore();
 }
 function drawBloomVignette(){
   ctx.save();
-  const v = ctx.createRadialGradient(W / 2, H * .46, Math.min(W, H) * .36, W / 2, H * .52, Math.max(W, H) * .80);
-  v.addColorStop(0, 'transparent'); v.addColorStop(1, 'rgba(0,0,0,.38)');
+  const v = ctx.createRadialGradient(W / 2, H * .46, Math.min(W, H) * .38, W / 2, H * .52, Math.max(W, H) * .82);
+  v.addColorStop(0, 'transparent'); v.addColorStop(1, 'rgba(0,0,0,.36)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
@@ -1625,17 +1876,17 @@ function draw(){
   else if (S.mode === 'fight') drawFight();
 
   if (rageWarn > 0 && pendingFoe) {
-    ctx.fillStyle = 'rgba(127,29,29,.90)'; rr(14, H * .30, W - 28, 84, 18); ctx.fill();
+    ctx.fillStyle = 'rgba(127,29,29,.90)'; rr(14, H * .30, W - 28, 82, 18); ctx.fill();
     ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-    ctx.font = '900 ' + clamp(W * .072, 24, 36) + 'px system-ui'; ctx.fillText('ROAD RAGE!', W / 2, H * .30 + 36);
-    ctx.font = '800 14px system-ui'; ctx.fillText(pendingFoe.full + ' wants words. Floor it past 90 to escape.', W / 2, H * .30 + 64);
+    ctx.font = '900 ' + clamp(W * .072, 24, 34) + 'px system-ui'; ctx.fillText('ROAD RAGE!', W / 2, H * .30 + 35);
+    ctx.font = '800 13px system-ui'; ctx.fillText(pendingFoe.full + ' wants words. Floor it past 90 to escape.', W / 2, H * .30 + 62);
   }
   drawBloomVignette(); drawLens();
   sparks.forEach(s => { ctx.globalAlpha = clamp(s.t * 2, 0, 1); ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, 7); ctx.fill(); });
   ctx.globalAlpha = 1;
   floaters.forEach(f => {
-    ctx.globalAlpha = clamp(f.t, 0, 1); ctx.fillStyle = f.color; ctx.font = '900 20px system-ui';
+    ctx.globalAlpha = clamp(f.t, 0, 1); ctx.fillStyle = f.color; ctx.font = '900 19px system-ui';
     ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 8; ctx.fillText(f.text, f.x, f.y);
   });
   ctx.globalAlpha = 1; ctx.shadowBlur = 0;
@@ -1662,8 +1913,8 @@ requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
 /* Test hooks */
 window.__rebella = {
   CITY, CITIES, ART, S, P, F, D, ROSTER, SPRITES, ART_KEY, drawSprite, GEAR_TOP, drawRuch,
-  damp, shift, layout, traffic: () => traffic, smoke: () => smoke, setMode, GFX, draw,
-  roadRage, triggerRandomRage, startFight, fightHit, win, resetDrive, resetDerby,
+  damp, shift, layout, fightPadLayout, traffic: () => traffic, smoke: () => smoke, setMode, GFX, draw,
+  roadRage, triggerRandomRage, startFight, fightHit, fightDodge, win, resetDrive, resetDerby,
   update, smashTrafficCar, runTrafficOff, awardKdu, damageArmor,
   rage: () => ({ rageTimer, rageWarn, pendingFoe }), loot: () => lootAnim
 };
