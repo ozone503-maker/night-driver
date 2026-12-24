@@ -53,7 +53,7 @@ const CITIES = {
     bridgeName: 'HYPERION ARCH',
     bgBridge: 'art/city-bridge-bg.webp',
     bgFight: 'art/city-fight-bg.webp',
-    bgDerby: 'art/derby-arena-bg.webp',
+    bgDerby: 'art/intersection-bg.webp',
     neonA: '#ec4899',
     neonB: '#22d3ee',
     neonC: '#f59e0b'
@@ -68,6 +68,7 @@ const ART_MANIFEST = {
   fightBg: CITY.bgFight,
   derbyBg: CITY.bgDerby,
   escRear: 'art/escalade-rear.webp',
+  escHood: 'art/escalade-hood-pov.webp',
   escSide: 'art/escalade-side.webp',
   escTop: 'art/escalade-top.webp',
   ruch: 'art/ruch-instructor.webp',
@@ -191,7 +192,9 @@ $('sound').onclick = e => {
 
 const S = { mode: 'title', time: 0, smooth: 0, savage: 0, kdu: 0, kduLooted: 0, walletPulse: 0, shake: 0, flash: 0, armor: 100, runOffs: 0, hitstop: 0 };
 let lootAnim = null;
-const P = { x: 0, vx: 0, steer: 0, targetSteer: 0, wheel: 0, gear: 1, speed: 0, rpm: .18, lean: 0, gas: 0, gasTarget: 0, brake: 0, brakeTarget: 0 };
+const P = { x: 0, vx: 0, steer: 0, targetSteer: 0, wheel: 0, gear: 1, speed: 0, rpm: .18, lean: 0, gas: 0, gasTarget: 0, brake: 0, brakeTarget: 0, rev: 0, revTarget: 0 };
+let arrivalBanner = { text: '', sub: '', color: '#22d3ee', t: 0 };
+let driveSpawnT = 3.5;
 const GEAR_TOP = [0, .62, .92, 1.18, 1.42, 1.68];
 let traffic = [], pickups = [], rain = [], sparks = [], floaters = [], smoke = [], spray = [], skids = [];
 let collected = 0, combo = 1, cleanT = 0, shiftPromptT = 0, shiftCooldown = 0;
@@ -297,12 +300,15 @@ const KDU_START = {
 };
 ROSTER.forEach(d => { d.kduStart = KDU_START[d.name] || 250; d.kdu = d.kduStart; });
 
-function spawnTraffic(z){
-  z = z ?? rand(900, 1500);
-  let lane = rand(-.74, .74);
+function showArrival(text, sub, color = '#22d3ee', dur = 2.6){
+  arrivalBanner = { text, sub, color, t: dur };
+}
+function spawnTraffic(z, announce = true){
+  z = z ?? rand(980, 1420);
+  let lane = rand(-.62, .62);
   for (let tries = 0; tries < 12; tries++) {
-    const cand = [-.64, -.28, .28, .64][Math.floor(Math.random() * 4)] + rand(-.05, .05);
-    if (!traffic.some(c => c.state === 'normal' && Math.abs(c.z - z) < 380 && Math.abs(c.lane - cand) < .52)) {
+    const cand = [-.56, 0, .56][Math.floor(Math.random() * 3)] + rand(-.04, .04);
+    if (!traffic.some(c => c.state === 'normal' && Math.abs(c.z - z) < 420 && Math.abs(c.lane - cand) < .46)) {
       lane = cand; break;
     }
     lane = cand;
@@ -310,44 +316,63 @@ function spawnTraffic(z){
   const driver = nextDriver();
   const maxHp = driver.name === 'TANK' ? 170 : driver.name === 'BUFF BRO BOT' ? 125 : 100;
   traffic.push({
-    z, lane, laneT: lane, speed: rand(.68, 1.20), wob: rand(0, 9), changeT: rand(1.4, 4.2),
+    z, lane, laneT: lane, speed: rand(.66, 1.12), wob: rand(0, 9), changeT: rand(1.6, 4.2),
     hue: driver.hue, driver, passed: false, hp: maxHp, maxHp, state: 'normal',
     spin: 0, spinV: 0, offDir: 1, offT: 0, hitCd: 0, angerCd: 0, smashed: 0, pushV: 0, smokeT: 0
   });
+  if (announce) {
+    showArrival('INCOMING: ' + driver.short, driver.kdu + ' KDU ON BOARD', 'hsl(' + driver.hue + ',90%,60%)', 2.4);
+  }
 }
 function spawnPickup(z){
   pickups.push({ z: z ?? rand(200, 850), lane: rand(-.66, .66), type: Math.random() < .55 ? 'jar' : 'kud', spin: rand(0, 9) });
 }
 function resetDrive(){
   traffic = []; pickups = []; smoke = []; spray = []; S.armor = 100;
-  for (let i = 0; i < 4; i++) spawnTraffic(520 + i * 430 + rand(0, 70));
+  spawnTraffic(760, true);
+  driveSpawnT = 3.8;
   for (let i = 0; i < 7; i++) spawnPickup(160 + i * 130);
   collected = 0; combo = 1;
-  P.x = 0; P.vx = 0; P.gear = 1; P.speed = 0; P.gas = 0; P.gasTarget = 0; P.brake = 0; P.brakeTarget = 0;
+  P.x = 0; P.vx = 0; P.gear = 1; P.speed = 0; P.gas = 0; P.gasTarget = 0; P.brake = 0; P.brakeTarget = 0; P.rev = 0; P.revTarget = 0;
 }
 for (let i = 0; i < 150; i++) rain.push({ x: Math.random(), y: Math.random(), s: rand(.6, 1.5) });
 
-/* Derby: Escalade vs Everybody on rain-slick rooftop arena */
-const D = { x: 0, y: 0, angle: -Math.PI / 2, vx: 0, vy: 0, armor: 100, rivals: [], endT: 0, done: false };
+/* Intersection Demo Derby: 1v1 in the rain-slick futuristic street intersection (only 2 cars at a time!) */
+const D = {
+  x: 0, y: 0, angle: -Math.PI / 2, vx: 0, vy: 0, armor: 100,
+  rivals: [], queue: [], smashed: 0, totalChallengers: 3,
+  nextArrivalT: 0, entryIdx: 0, endT: 0, done: false
+};
 function arenaBounds(){
   const L = layout();
-  return { left: 26, right: W - 26, top: 136, bottom: L.dashTop - 16 };
+  return { left: 16, right: W - 16, top: 142, bottom: L.dashTop - 16 };
+}
+function spawnIntersectionRival(driver){
+  const B = arenaBounds();
+  const entries = [
+    { x: W * .5, y: B.top + 86, a: Math.PI * .5, vx: 0, vy: 115, dir: 'NORTH AVE' },
+    { x: B.right - 26, y: (B.top + B.bottom) * .46, a: Math.PI, vx: -115, vy: 0, dir: 'EAST ST' },
+    { x: B.left + 26, y: (B.top + B.bottom) * .46, a: 0, vx: 115, vy: 0, dir: 'WEST ST' }
+  ];
+  const e = entries[D.entryIdx % entries.length];
+  D.entryIdx++;
+  D.rivals = [{
+    x: e.x, y: e.y, angle: e.a, vx: e.vx, vy: e.vy, hp: 3, maxHp: 3,
+    hue: driver.hue, driver, t: 0, hitCd: .4, state: 'normal', spinV: 0, offT: 0, smokeT: 0
+  }];
+  const num = D.smashed + 1;
+  showArrival('CHALLENGER ' + num + '/' + D.totalChallengers + ': ' + driver.short, 'ROLLING IN FROM ' + e.dir + ' (' + driver.kdu + ' KDU)', 'hsl(' + driver.hue + ',90%,60%)', 2.8);
+  ruch(driver.short + ' just pulled into the intersection, darlin! Smash em or hit REV to back up and ram again!', true);
 }
 function resetDerby(){
   const B = arenaBounds();
-  D.x = W * .5; D.y = B.bottom - 65; D.angle = -Math.PI / 2; D.vx = 0; D.vy = 0;
-  D.armor = Math.max(55, S.armor); D.endT = 0; D.done = false; P.gear = Math.max(2, P.gear);
-  skids = [];
-  D.rivals = [];
-  const crew = [driverByName('SHOCKBOT'), driverByName('NONNA'), driverByName('BUFF BRO BOT'), driverByName('MONKEY JOCKEY')];
-  const spawns = [[.24, .22], [.76, .22], [.26, .48], [.74, .48]];
-  for (let i = 0; i < 4; i++) {
-    const driver = crew[i];
-    const sx = lerp(B.left + 32, B.right - 32, spawns[i][0]);
-    const sy = lerp(B.top + 32, B.bottom - 90, spawns[i][1]);
-    D.rivals.push({ x: sx, y: sy, angle: rand(0, 6.28), vx: 0, vy: 0, hp: 3, maxHp: 3, hue: driver.hue, driver, t: rand(0, 9), hitCd: 0, state: 'normal', spinV: 0, offT: 0, smokeT: 0 });
-  }
-  ruch('Rooftop Demo Derby, darlin! Hold GAS and ram all 4 rivals into scrap, or hit ROAD RAGE to fight!', true);
+  D.x = W * .5; D.y = B.bottom - 52; D.angle = -Math.PI / 2; D.vx = 0; D.vy = 0;
+  D.armor = Math.max(55, S.armor); D.endT = 0; D.done = false; D.smashed = 0; D.nextArrivalT = 0; D.entryIdx = 0;
+  P.gear = Math.max(2, P.gear); P.speed = .25; P.gas = 0; P.gasTarget = 0; P.brake = 0; P.brakeTarget = 0; P.rev = 0; P.revTarget = 0;
+  skids = []; D.rivals = [];
+  D.queue = [driverByName('SHOCKBOT'), driverByName('DIA'), driverByName('OZONE')];
+  spawnIntersectionRival(D.queue.shift());
+  ruch('Intersection Smash, darlin! 1-on-1 right in the crosswalk. Hold GAS to ram, REV to back up, rivals arrive one at a time!', true);
 }
 
 /* Fast-Paced 6-Button Road Rage Fight (10-20s intense bouts!) */
@@ -413,7 +438,7 @@ $('rageBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPr
 
 function setMode(m){
   S.mode = m; floaters = [];
-  $('mode').textContent = m === 'drive' ? 'NIGHT DRIVE' : m === 'derby' ? 'DEMO DERBY' : m === 'fight' ? 'ROAD RAGE' : 'REBELLA';
+  $('mode').textContent = m === 'drive' ? 'NIGHT DRIVE' : m === 'derby' ? 'INTERSECTION' : m === 'fight' ? 'ROAD RAGE' : 'REBELLA';
   $('rageBtn').classList.toggle('hidden', !(m === 'drive' || m === 'derby'));
   if (m === 'derby') resetDerby();
   if (m === 'fight') resetFight(driverByName('TANK'), null);
@@ -504,7 +529,7 @@ function smashTrafficCar(c, opts = {}){
 
 /* LOCKED DRIVING CONTROLS + 6-BUTTON ARCADE FIGHT PAD */
 const pointers = new Map();
-let wheelPointer = null, shiftStart = null, fightBlockPointer = null, gasPointer = null, brakePointer = null;
+let wheelPointer = null, shiftStart = null, fightBlockPointer = null, gasPointer = null, brakePointer = null, revPointer = null;
 const keys = {};
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
@@ -527,14 +552,20 @@ addEventListener('keyup', e => {
 });
 function layout(){
   const dashH = clamp(H * .235, 148, 196), dashTop = H - dashH;
-  const rx = W * .635, rw = W - rx - 10;
-  const shiftY = dashTop + 8, shiftH = clamp(dashH * .27, 40, 52);
+  const rx = W * .555, rw = W - rx - 10;
+  const shiftY = dashTop + 8, shiftH = clamp(dashH * .26, 38, 50);
   const pedalY = shiftY + shiftH + 8, pedalH = H - pedalY - 10;
+  const gap = 5;
+  const revW = (rw - gap * 2) * .28;
+  const brakeW = (rw - gap * 2) * .28;
+  const gasW = (rw - gap * 2) * .44;
   return {
     dashTop, dashH,
-    wheelX: W * .255, wheelY: H - dashH * .44, wheelR: clamp(Math.min(W, H) * .165, 62, 104),
+    wheelX: W * .215, wheelY: H - dashH * .44, wheelR: clamp(Math.min(W, H) * .152, 58, 96),
     shiftX: rx, shiftW: rw, shiftY, shiftH, pedalY, pedalH,
-    brakeX: rx, brakeW: rw * .40, gasX: rx + rw * .44, gasW: rw * .56
+    revX: rx, revW,
+    brakeX: rx + revW + gap, brakeW,
+    gasX: rx + revW + gap + brakeW + gap, gasW
   };
 }
 function fightPadLayout(){
@@ -687,7 +718,7 @@ function win(){
         return;
       }
       S.mode = back;
-      $('mode').textContent = back === 'drive' ? 'NIGHT DRIVE' : 'DEMO DERBY';
+      $('mode').textContent = back === 'drive' ? 'NIGHT DRIVE' : 'INTERSECTION';
       $('rageBtn').classList.remove('hidden');
       rageCooldown = 0; rageTimer = rand(180, 300);
       ruch('Back behind the wheel. Hold GAS to roll, thumb on top of the wheel!', true);
@@ -732,10 +763,11 @@ cv.addEventListener('pointerdown', e => {
   if (S.mode !== 'drive' && S.mode !== 'derby') return;
   if (x >= L.shiftX - 6 && y >= L.dashTop - 6) {
     if (y < L.pedalY - 4) { shift(x < L.shiftX + L.shiftW / 2 ? 1 : -1); shiftStart = { id: e.pointerId, y }; return; }
-    if (x >= L.gasX - 4) { gasPointer = { id: e.pointerId }; P.gasTarget = clamp(.35 + .65 * ((y - L.pedalY) / L.pedalH), .35, 1); beep(180, .05, 'triangle', .03); return; }
-    brakePointer = { id: e.pointerId }; P.brakeTarget = clamp(.45 + .55 * ((y - L.pedalY) / L.pedalH), .45, 1); return;
+    if (x >= L.gasX - 3) { gasPointer = { id: e.pointerId }; P.gasTarget = clamp(.35 + .65 * ((y - L.pedalY) / L.pedalH), .35, 1); beep(180, .05, 'triangle', .03); return; }
+    if (x >= L.brakeX - 3) { brakePointer = { id: e.pointerId }; P.brakeTarget = clamp(.45 + .55 * ((y - L.pedalY) / L.pedalH), .45, 1); return; }
+    revPointer = { id: e.pointerId }; P.revTarget = clamp(.55 + .45 * ((y - L.pedalY) / L.pedalH), .55, 1); beep(135, .06, 'sawtooth', .03); return;
   }
-  if (y > H * .48 && x < W * .68) { wheelPointer = { id: e.pointerId, startX: x, startSteer: P.targetSteer }; }
+  if (y > H * .48 && x < W * .60) { wheelPointer = { id: e.pointerId, startX: x, startSteer: P.targetSteer }; }
 });
 cv.addEventListener('pointermove', e => {
   const p = pointers.get(e.pointerId); if (!p) return;
@@ -751,6 +783,7 @@ cv.addEventListener('pointermove', e => {
   const L = layout();
   if (gasPointer && e.pointerId === gasPointer.id) P.gasTarget = clamp(.35 + .65 * ((e.clientY - L.pedalY) / L.pedalH), .35, 1);
   if (brakePointer && e.pointerId === brakePointer.id) P.brakeTarget = clamp(.45 + .55 * ((e.clientY - L.pedalY) / L.pedalH), .45, 1);
+  if (revPointer && e.pointerId === revPointer.id) P.revTarget = clamp(.55 + .45 * ((e.clientY - L.pedalY) / L.pedalH), .55, 1);
 });
 function endPointer(e){
   pointers.delete(e.pointerId);
@@ -758,6 +791,7 @@ function endPointer(e){
   if (shiftStart && e.pointerId === shiftStart.id) shiftStart = null;
   if (gasPointer && e.pointerId === gasPointer.id) { gasPointer = null; P.gasTarget = 0; }
   if (brakePointer && e.pointerId === brakePointer.id) { brakePointer = null; P.brakeTarget = 0; }
+  if (revPointer && e.pointerId === revPointer.id) { revPointer = null; P.revTarget = 0; }
   if (e.pointerId === fightBlockPointer) { F.block = false; fightBlockPointer = null; }
 }
 cv.addEventListener('pointerup', endPointer);
@@ -806,22 +840,38 @@ function update(dt){
     P.steer = damp(P.steer, P.targetSteer, 11, dt);
     P.wheel = damp(P.wheel, P.steer * 1.95, 16, dt);
     P.lean = damp(P.lean, P.steer * clamp(P.speed, 0, 1), 7, dt);
+    if (arrivalBanner.t > 0) arrivalBanner.t = Math.max(0, arrivalBanner.t - dt);
     const top = GEAR_TOP[P.gear];
-    const kbGas = (keys['arrowup'] || keys['w']) ? 1 : 0, kbBrake = (keys['arrowdown'] || keys['s']) ? 1 : 0;
+    const kbGas = (keys['arrowup'] || keys['w']) ? 1 : 0;
+    const kbBrake = (keys['arrowdown'] || keys['s']) ? 1 : 0;
+    const kbRev = (keys['r']) ? 1 : 0;
     P.gas = damp(P.gas, Math.max(P.gasTarget, kbGas), 16, dt);
     P.brake = damp(P.brake, Math.max(P.brakeTarget, kbBrake), 11, dt);
+    P.rev = damp(P.rev, Math.max(P.revTarget, kbRev), 14, dt);
     if (P.gas > .03) {
+      if (P.speed < 0) P.speed = Math.min(0, P.speed + P.gas * 2.4 * dt);
       const pull = P.gas * (1.25 + .85 / P.gear) * Math.max(0, 1 - P.speed / (top * 1.04));
       P.speed += pull * dt;
-    } else P.speed -= P.speed * .16 * dt + .012 * dt;
-    if (P.brake > .03) P.speed -= P.brake * (.55 + P.speed * .85) * dt;
-    P.speed = clamp(P.speed, 0, top * 1.05);
-    P.rpm = clamp(.16 + .72 * (P.speed / Math.max(.2, top)) + P.gas * .20 - P.brake * .06, 0, 1.12);
-    if (P.gas > .25 && P.rpm > .90 && P.gear < 5) {
+    } else if (P.rev > .03) {
+      if (P.speed > 0) P.speed = Math.max(0, P.speed - P.rev * 2.4 * dt);
+      P.speed -= P.rev * 1.35 * dt;
+    } else {
+      P.speed *= Math.exp(-1.15 * dt);
+      if (Math.abs(P.speed) < .008) P.speed = 0;
+    }
+    if (P.brake > .03) {
+      const sign = Math.sign(P.speed);
+      const decel = P.brake * (.75 + Math.abs(P.speed) * 1.05) * dt;
+      if (Math.abs(P.speed) <= decel) P.speed = 0;
+      else P.speed -= sign * decel;
+    }
+    P.speed = clamp(P.speed, -.58, top * 1.05);
+    P.rpm = clamp(.16 + .72 * (Math.abs(P.speed) / Math.max(.2, top)) + (P.gas + P.rev * .6) * .20 - P.brake * .06, 0, 1.12);
+    if (P.gas > .25 && P.speed > 0 && P.rpm > .90 && P.gear < 5) {
       shiftPromptT += dt;
       if (shiftPromptT > .45) { shiftPromptT = 0; shift(1, true); }
     } else shiftPromptT = 0;
-    if (P.speed < GEAR_TOP[Math.max(1, P.gear - 1)] * .72 && P.gear > 1 && P.brake < .2) shift(-1, true);
+    if (P.speed >= 0 && P.speed < GEAR_TOP[Math.max(1, P.gear - 1)] * .72 && P.gear > 1 && P.brake < .2) shift(-1, true);
   }
   if (S.mode === 'drive') updateDrive(dt);
   if (S.mode === 'derby') updateDerby(dt);
@@ -830,7 +880,7 @@ function update(dt){
 
 function roadCurve(z){ return Math.sin((S.time * .28) + z * .0032) * .42; }
 function updateDrive(dt){
-  const accel = P.steer * (2.6 + P.speed * 2.2);
+  const accel = P.steer * (P.speed < -0.04 ? -1 : 1) * (2.6 + Math.abs(P.speed) * 2.2);
   P.vx += accel * dt; P.vx *= Math.exp(-5.2 * dt); P.x += P.vx * dt;
   if (P.x < -1.04 || P.x > 1.04) { P.x = clamp(P.x, -1.04, 1.04); P.vx *= .35; }
   cleanT += dt; if (cleanT > 2 && P.speed > .45) { cleanT = 0; addScore('smooth', 10); }
@@ -873,8 +923,15 @@ function updateDrive(dt){
       }
     }
   });
-  traffic = traffic.filter(c => c.state === 'off' ? c.offT < 2.6 && c.z > -80 : (c.z > 8 && c.z < 1900));
-  while (traffic.filter(c => c.state === 'normal').length < 4) spawnTraffic(rand(1450, 1850));
+  traffic = traffic.filter(c => c.state === 'off' ? c.offT < 2.4 && c.z > -80 : (c.z > 8 && c.z < 1900));
+  const activeNormal = traffic.filter(c => c.state === 'normal').length;
+  if (activeNormal < 2) {
+    driveSpawnT -= dt;
+    if (driveSpawnT <= 0) {
+      spawnTraffic(rand(1180, 1480), true);
+      driveSpawnT = activeNormal === 0 ? rand(3.2, 4.4) : rand(5.2, 7.2);
+    }
+  }
   pickups.forEach(p => {
     p.z -= dz; p.spin += dt * 4;
     if (p.z < 30 && Math.abs(p.lane - P.x) < .34 && !p.got) {
@@ -890,10 +947,11 @@ function updateDrive(dt){
 
 function updateDerby(dt){
   const B = arenaBounds();
-  D.angle += P.steer * dt * 2.8 * clamp(P.speed + .30, 0, 1.3);
-  const thrust = 340 * P.speed;
+  const dirSign = P.speed < -0.04 ? -1 : 1;
+  D.angle += P.steer * dirSign * dt * 2.85 * clamp(Math.abs(P.speed) + .30, 0, 1.3);
+  const thrust = 360 * P.speed;
   D.vx += Math.cos(D.angle) * thrust * dt; D.vy += Math.sin(D.angle) * thrust * dt;
-  D.vx *= Math.exp(-1.15 * dt); D.vy *= Math.exp(-1.15 * dt);
+  D.vx *= Math.exp(-1.18 * dt); D.vy *= Math.exp(-1.18 * dt);
   D.x += D.vx * dt; D.y += D.vy * dt;
   if (D.x < B.left + 20 || D.x > B.right - 20) { D.x = clamp(D.x, B.left + 20, B.right - 20); D.vx *= -.45; }
   if (D.y < B.top + 20 || D.y > B.bottom - 20) { D.y = clamp(D.y, B.top + 20, B.bottom - 20); D.vy *= -.45; }
@@ -907,17 +965,17 @@ function updateDerby(dt){
     r.t += dt; r.hitCd -= dt;
     if (r.state === 'off') {
       r.offT += dt; r.angle += r.spinV * dt; r.spinV *= Math.exp(-.9 * dt);
-      r.x += r.vx * dt; r.y += r.vy * dt; r.vx *= Math.exp(-1.6 * dt); r.vy *= Math.exp(-1.6 * dt);
+      r.x += r.vx * dt; r.y += r.vy * dt; r.vx *= Math.exp(-1.55 * dt); r.vy *= Math.exp(-1.55 * dt);
       r.x = clamp(r.x, B.left + 14, B.right - 14); r.y = clamp(r.y, B.top + 14, B.bottom - 14);
       if (Math.random() < .5) burst(r.x, r.y, '#94a3b8', 1);
       return;
     }
     if (r.hp <= 0) return;
     const dx = D.x - r.x, dy = D.y - r.y, dist = Math.hypot(dx, dy) || 1;
-    const want = Math.atan2(dy, dx) + Math.sin(r.t * 1.7) * .55;
+    const want = Math.atan2(dy, dx) + Math.sin(r.t * 1.7) * .50;
     let da = ((want - r.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    r.angle += clamp(da, -2.4 * dt, 2.4 * dt);
-    const sp = dist > 150 ? 200 : 140;
+    r.angle += clamp(da, -2.5 * dt, 2.5 * dt);
+    const sp = dist > 145 ? 210 : 145;
     r.vx += Math.cos(r.angle) * sp * dt; r.vy += Math.sin(r.angle) * sp * dt;
     r.vx *= Math.exp(-1.35 * dt); r.vy *= Math.exp(-1.35 * dt);
     r.x += r.vx * dt; r.y += r.vy * dt;
@@ -925,32 +983,40 @@ function updateDerby(dt){
     if (dist < 48 && r.hitCd <= 0) {
       r.hitCd = .55;
       const impact = Math.hypot(D.vx - r.vx, D.vy - r.vy);
-      if (impact > 90) {
+      if (impact > 85) {
         r.hp--; addScore('savage', 120, r.x, r.y - 36, 'RAM! +120');
         burst(r.x, r.y, '#f59e0b', 24); burst(r.x, r.y, '#e2e8f0', 12);
         S.shake = 10; beep(80, .16, 'square', .09);
         const awayX = -dx / dist, awayY = -dy / dist;
-        r.vx += awayX * (310 + impact * .5); r.vy += awayY * (310 + impact * .5);
+        r.vx += awayX * (320 + impact * .5); r.vy += awayY * (320 + impact * .5);
         damageArmor(impact > 230 ? 4 : 2);
         const nearEdge = r.x < B.left + 48 || r.x > B.right - 48 || r.y < B.top + 48 || r.y > B.bottom - 48;
         if (r.state === 'normal' && (r.hp <= 0 || (nearEdge && impact > 165))) {
           r.state = 'off'; r.offT = 0; r.hp = 0; r.spinV = (awayX >= 0 ? 1 : -1) * rand(5, 8);
-          r.vx += awayX * 220; r.vy += awayY * 220; S.runOffs++;
+          r.vx += awayX * 220; r.vy += awayY * 220; S.runOffs++; D.smashed++;
+          D.nextArrivalT = 1.9;
           const paid = awardKdu(r.driver, Math.ceil(r.driver.kdu * .35), r.x, Math.max(150, r.y - 60), r.driver.short + ' WRECKED');
           addScore('savage', 300, r.x, Math.max(172, r.y - 32), 'WRECKED! +300');
-          ruch(r.driver.short + ' is wrecked, darlin! ' + paid + ' KDU spill is yours!', true);
-        } else ruch('CRUNCH! ' + r.driver.short + ' is smokin now, hit em again!');
+          ruch(r.driver.short + ' is wrecked in the intersection! ' + paid + ' KDU looted! Next challenger incoming!', true);
+        } else ruch('CRUNCH! Hit REV to back up and line up another smash!');
       } else {
         damageArmor(2); S.shake = 5;
-        ruch('Hold GAS to build RAM SPEED, partner!');
+        ruch('Hit REV to back off, then GAS to smash em!');
       }
     }
   });
-  if (D.rivals.every(r => r.hp <= 0)) {
-    D.endT = (D.endT || 0) + dt;
-    if (D.endT > 1.15 && !D.done) {
-      D.done = true; addScore('savage', 400, W / 2, H * .4, 'EVERYBODY DOWN +400');
-      startFight(driverByName('TANK'), null);
+
+  D.rivals = D.rivals.filter(r => !(r.state === 'off' && r.offT > 1.55));
+  if (D.rivals.length === 0) {
+    if (D.queue.length > 0) {
+      D.nextArrivalT -= dt;
+      if (D.nextArrivalT <= 0) spawnIntersectionRival(D.queue.shift());
+    } else {
+      D.endT = (D.endT || 0) + dt;
+      if (D.endT > 1.0 && !D.done) {
+        D.done = true; addScore('savage', 400, W / 2, H * .4, 'INTERSECTION CLEARED +400');
+        startFight(driverByName('TANK'), null);
+      }
     }
   }
   S.armor = D.armor;
@@ -1414,99 +1480,118 @@ function drawDriverBadge(x, y, driver, w, dmg, isOff){
   ctx.restore();
 }
 
+function drawArrivalBanner(){
+  if (!arrivalBanner || arrivalBanner.t <= 0 || !arrivalBanner.text) return;
+  const ruchEl = $('ruch');
+  const topY = Math.max(114, (ruchEl ? Math.ceil(ruchEl.getBoundingClientRect().bottom) + (S.mode === 'derby' ? 38 : 8) : 114));
+  const alpha = clamp(arrivalBanner.t * 1.4, 0, 1);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const bw = clamp(W * .84, 260, 344), bx = (W - bw) / 2;
+  ctx.fillStyle = 'rgba(2,6,23,.90)'; rr(bx, topY, bw, 42, 14); ctx.fill();
+  ctx.strokeStyle = arrivalBanner.color || '#22d3ee'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff'; ctx.font = '900 13px system-ui';
+  ctx.fillText(arrivalBanner.text, W / 2, topY + 15);
+  ctx.fillStyle = '#fde68a'; ctx.font = '800 10.5px system-ui';
+  ctx.fillText(arrivalBanner.sub, W / 2, topY + 31);
+  ctx.restore();
+}
+
 function drawDrive(){
   drawBackground();
   drawRoad();
 
   const L = layout();
-  const escW = clamp(W * .42, 154, 214);
-  const escX = W / 2 + P.x * W * .18;
-  const bounce = Math.sin(S.time * (12 + P.speed * 18)) * (1.1 + P.speed * 1.6);
-  const escBaseY = L.dashTop - 8 + bounce;
+  const hoodW = clamp(W * .94, 326, 430);
+  const hoodX = W / 2 + P.x * W * .09;
+  const bounce = Math.sin(S.time * (10 + Math.abs(P.speed) * 18)) * (0.9 + Math.abs(P.speed) * 1.4);
+  const hoodBaseY = L.dashTop + 6 + bounce;
 
-  /* Volumetric white LED headlight beams sweeping forward across the wet asphalt */
+  /* Volumetric white LED headlight beams projecting forward from Escalade front corners */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   [-1, 1].forEach(s => {
-    const hx = escX + s * escW * .28, hy = escBaseY - escW * .28;
-    const g = ctx.createLinearGradient(0, hy, 0, H * .44);
-    g.addColorStop(0, 'rgba(224,242,254,.30)');
-    g.addColorStop(.50, 'rgba(186,230,253,.11)');
+    const hx = hoodX + s * hoodW * .34, hy = hoodBaseY - hoodW * .20;
+    const g = ctx.createLinearGradient(0, hy, 0, H * .43);
+    g.addColorStop(0, 'rgba(224,242,254,.34)');
+    g.addColorStop(.52, 'rgba(186,230,253,.13)');
     g.addColorStop(1, 'transparent');
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.moveTo(hx - 10, hy);
-    ctx.lineTo(W / 2 + s * W * .03 - P.x * 22, H * .44);
-    ctx.lineTo(W / 2 + s * W * .28 - P.x * 22, H * .44);
-    ctx.lineTo(hx + 10, hy);
+    ctx.moveTo(hx - 14, hy);
+    ctx.lineTo(W / 2 + s * W * .04 - P.x * 24, H * .43);
+    ctx.lineTo(W / 2 + s * W * .34 - P.x * 24, H * .43);
+    ctx.lineTo(hx + 14, hy);
     ctx.closePath();
     ctx.fill();
   });
   ctx.restore();
 
-  /* Depth-sorted straight-rear rival cars & botanical/KDU pickups */
+  /* Depth-sorted straight-rear rival cars (max 1-2 on road) & pickups */
   const items = [...traffic.map(c => ({ z: c.z, k: 'car', o: c })), ...pickups.map(p => ({ z: p.z, k: 'pick', o: p }))].sort((a, b) => b.z - a.z);
   items.forEach(it => {
     const pr = project(it.o.lane, it.z);
     const s = 1 - pr.scale;
     if (it.k === 'car') {
       const isTank = it.o.driver.name === 'TANK';
-      const w = clamp(W * (isTank ? .33 : .26) * s, 14, W * (isTank ? .36 : .29));
+      const w = clamp(W * (isTank ? .35 : .28) * s, 16, W * (isTank ? .38 : .31));
       const dmg = 1 - it.o.hp / it.o.maxHp;
       const key = DRIVER_REAR_ART[it.o.driver.name] || 'rivalOzoneRear';
       drawGlossyCar(key, pr.x, pr.y + w * .10, w, {
         lean: Math.sin(it.o.wob) * .016 + (it.o.spin || 0),
         damage: dmg, brake: it.o.hitCd > 0 ? .65 : 0
       });
-      const img = artReady(key);
-      const carH = img ? w * (img.naturalHeight / img.naturalWidth) : w * .62;
-      drawDriverBadge(pr.x, pr.y + w * .10 - carH - 5, it.o.driver, w, dmg, it.o.state === 'off');
+      if (it.z < 1300) drawDriverBadge(pr.x, pr.y - w * .52, it.o.driver, w, dmg, it.o.state === 'off');
     } else {
-      const r = clamp(24 * s, 4, 28), bob = Math.sin(it.o.spin) * r * .18;
-      ctx.save(); ctx.translate(pr.x, pr.y - r + bob);
-      ctx.shadowBlur = 16; ctx.shadowColor = it.o.type === 'jar' ? '#34d399' : '#38bdf8';
+      const r = clamp(24 * s, 6, 26);
+      ctx.save(); ctx.translate(pr.x, pr.y - r * .55);
+      glow(0, 0, r * 2.2, it.o.type === 'jar' ? 'rgba(74,222,128,.75)' : 'rgba(56,189,248,.85)', .45);
       if (it.o.type === 'jar') {
-        ctx.fillStyle = '#065f46'; rr(-r * .55, -r * .8, r * 1.1, r * 1.6, r * .25); ctx.fill();
-        ctx.fillStyle = '#a7f3d0'; rr(-r * .42, -r * .62, r * .84, r * .5, r * .15); ctx.fill();
-        ctx.fillStyle = '#fbbf24'; ctx.fillRect(-r * .58, -r * .95, r * 1.16, r * .22);
+        ctx.fillStyle = '#16a34a'; rr(-r * .58, -r * .65, r * 1.16, r * 1.30, 5); ctx.fill();
+        ctx.fillStyle = '#fde68a'; ctx.fillRect(-r * .64, -r * .85, r * 1.28, r * .28);
+        ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(-r * .38, -r * .5, r * .22, r * .95);
       } else {
-        ctx.rotate(Math.sin(it.o.spin) * .35);
-        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(0, 0, r * .72, 0, 7); ctx.fill();
-        ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.font = '900 ' + r + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(0, 0, r * .88, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.max(9, Math.round(r * .95)) + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('K', 0, 1);
       }
       ctx.restore();
     }
   });
 
-  /* Damage smoke */
-  smoke.forEach(sm => {
-    const pr = project(sm.lane, sm.z), ss = 1 - pr.scale, r = clamp(W * .10 * ss * sm.size, 4, 40) * (1.25 - sm.t * .25);
-    if (r > 3) {
-      ctx.save(); ctx.globalAlpha = clamp(sm.t * .42, 0, .42); ctx.fillStyle = '#94a3b8';
-      ctx.beginPath(); ctx.arc(pr.x, pr.y - r * .7 - sm.rise * 34, r, 0, 7);
-      ctx.arc(pr.x + r * .55, pr.y - r * .45 - sm.rise * 28, r * .72, 0, 7); ctx.fill(); ctx.restore();
+  smoke.forEach(s => {
+    const pr = project(s.lane, s.z);
+    const sc = 1 - pr.scale, r = clamp((10 + s.rise * 26) * sc * s.size, 3, 38);
+    ctx.fillStyle = 'rgba(15,23,42,' + clamp(s.t * .5, 0, .55) + ')';
+    ctx.beginPath(); ctx.arc(pr.x, pr.y - s.rise * 52 * sc, r, 0, Math.PI * 2); ctx.fill();
+  });
+
+  /* Overhead / First-Person Hood POV: ONLY the sculpted glossy black front of the Escalade on screen */
+  const hoodImg = artReady('escHood');
+  if (hoodImg) {
+    const hoodH = hoodW * (hoodImg.naturalHeight / hoodImg.naturalWidth);
+    ctx.save();
+    ctx.translate(hoodX, hoodBaseY);
+    ctx.rotate(P.lean * .038);
+    const sg = ctx.createRadialGradient(0, -hoodH * .78, hoodW * .08, 0, -hoodH * .78, hoodW * .54);
+    sg.addColorStop(0, 'rgba(2,6,23,.55)'); sg.addColorStop(1, 'transparent');
+    ctx.fillStyle = sg; ctx.fillRect(-hoodW * .56, -hoodH * 1.1, hoodW * 1.12, hoodH * .45);
+    ctx.drawImage(hoodImg, -hoodW / 2, -hoodH, hoodW, hoodH);
+    paintSweep(-hoodW * .42, -hoodH * .94, hoodW * .84, hoodH * .88, S.time * .72 + P.x * .5, .28);
+    glow(-hoodW * .34, -hoodH * .72, 26, 'rgba(224,242,254,.85)', .38);
+    glow(hoodW * .34, -hoodH * .72, 26, 'rgba(224,242,254,.85)', .38);
+    if (P.speed < -0.03 || P.rev > .1) {
+      ctx.fillStyle = 'rgba(251,146,60,.96)';
+      ctx.font = '900 12px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('<<< REVERSE >>>', 0, -hoodH - 10);
     }
-  });
-
-  /* Tire water spray behind Rich's Escalade */
-  spray.forEach(p => {
-    ctx.save(); ctx.globalAlpha = clamp(p.t * .85, 0, .38);
-    ctx.fillStyle = '#bae6fd';
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
     ctx.restore();
-  });
-
-  /* HERO BLACK-ON-BLACK ESCALADE (Grounded dead-center rear chase-cam!) */
-  drawGlossyCar('escRear', escX, escBaseY, escW, {
-    lean: P.lean * .055,
-    brake: P.brake,
-    damage: clamp((100 - S.armor) / 100, 0, .9),
-    isHero: true
-  });
+  }
 
   drawRain();
+  drawArrivalBanner();
   drawCockpit();
 }
 
@@ -1572,14 +1657,15 @@ function drawCockpit(){
     ctx.fillText('THUMB ON TOP', L.wheelX, L.wheelY - L.wheelR - 22);
   }
 
-  const cx = W * .525;
+  const cx = W * .458;
+  const isRev = P.speed < -0.03 || P.rev > .12;
   ctx.textAlign = 'center';
-  ctx.fillStyle = S.flash > 0 ? '#a3e635' : '#fbbf24';
-  ctx.font = '900 ' + clamp(W * .09, 32, 46) + 'px system-ui';
-  ctx.fillText(P.gear, cx, L.dashTop + 30);
-  ctx.fillStyle = '#94a3b8'; ctx.font = '800 10px system-ui'; ctx.fillText('GEAR', cx, L.dashTop + 44);
+  ctx.fillStyle = isRev ? '#fb923c' : (S.flash > 0 ? '#a3e635' : '#fbbf24');
+  ctx.font = '900 ' + clamp(W * .085, 30, 42) + 'px system-ui';
+  ctx.fillText(isRev ? 'R' : P.gear, cx, L.dashTop + 30);
+  ctx.fillStyle = isRev ? '#fdba74' : '#94a3b8'; ctx.font = '800 10px system-ui'; ctx.fillText(isRev ? 'REV' : 'GEAR', cx, L.dashTop + 44);
 
-  const mph = Math.round(P.speed * 84);
+  const mph = Math.round(Math.abs(P.speed) * 84);
   ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .082, 28, 42) + 'px system-ui';
   ctx.fillText(mph, cx, L.dashTop + L.dashH * .54);
   ctx.fillStyle = '#67e8f9'; ctx.font = '800 10px system-ui'; ctx.fillText('MPH', cx, L.dashTop + L.dashH * .54 + 14);
@@ -1605,30 +1691,42 @@ function drawCockpit(){
     ctx.fillText(label, x + w / 2, L.shiftY + L.shiftH / 2 + 5);
   });
 
-  ctx.save(); ctx.translate(L.brakeX + L.brakeW / 2, L.pedalY + L.pedalH / 2); ctx.rotate(-.03);
-  const bg = ctx.createLinearGradient(0, -L.pedalH / 2, 0, L.pedalH / 2);
-  bg.addColorStop(0, P.brake > .1 ? '#991b1b' : '#1f2937'); bg.addColorStop(1, P.brake > .1 ? '#dc2626' : '#090e1a');
-  ctx.fillStyle = bg; rr(-L.brakeW / 2, -L.pedalH / 2, L.brakeW, L.pedalH, 14); ctx.fill();
-  ctx.strokeStyle = P.brake > .1 ? '#fecaca' : 'rgba(248,113,113,.45)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = 'rgba(248,113,113,' + (.25 + P.brake * .65) + ')';
-  rr(-L.brakeW / 2 + 4, L.pedalH / 2 - L.pedalH * P.brake, L.brakeW - 8, Math.max(0, L.pedalH * P.brake - 4), 10); ctx.fill();
-  ctx.strokeStyle = 'rgba(226,232,240,.38)'; ctx.lineWidth = 3;
-  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-L.brakeW * .28, -L.pedalH * .30 + i * L.pedalH * .17); ctx.lineTo(L.brakeW * .28, -L.pedalH * .30 + i * L.pedalH * .17); ctx.stroke(); }
-  ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .034, 12, 16) + 'px system-ui'; ctx.fillText('BRAKE', 0, L.pedalH * .40);
+  /* Dedicated REV (Reverse) Pedal */
+  ctx.save(); ctx.translate(L.revX + L.revW / 2, L.pedalY + L.pedalH / 2); ctx.rotate(-.03); ctx.scale(1, 1 - P.rev * .035);
+  if (P.rev > .08) glow(0, 0, L.revW * .9, 'rgba(251,146,60,.85)', .38 * P.rev);
+  const rvg = ctx.createLinearGradient(0, -L.pedalH / 2, 0, L.pedalH / 2);
+  rvg.addColorStop(0, P.rev > .1 ? '#ea580c' : '#1f2937'); rvg.addColorStop(1, P.rev > .1 ? '#9a3412' : '#090e1a');
+  ctx.fillStyle = rvg; rr(-L.revW / 2, -L.pedalH / 2, L.revW, L.pedalH, 12); ctx.fill();
+  ctx.strokeStyle = P.rev > .1 ? '#fed7aa' : 'rgba(251,146,60,.75)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = 'rgba(254,215,170,.42)'; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-L.revW * .24, -L.pedalH * .28 + i * L.pedalH * .18); ctx.lineTo(L.revW * .24, -L.pedalH * .28 + i * L.pedalH * .18); ctx.stroke(); }
+  ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .032, 11, 15) + 'px system-ui'; ctx.fillText('REV', 0, L.pedalH * .38);
   ctx.restore();
 
-  ctx.save(); ctx.translate(L.gasX + L.gasW / 2, L.pedalY + L.pedalH / 2); ctx.rotate(.03); ctx.scale(1, 1 - P.gas * .035);
+  /* BRAKE Pedal */
+  ctx.save(); ctx.translate(L.brakeX + L.brakeW / 2, L.pedalY + L.pedalH / 2); ctx.scale(1, 1 - P.brake * .035);
+  const bg = ctx.createLinearGradient(0, -L.pedalH / 2, 0, L.pedalH / 2);
+  bg.addColorStop(0, P.brake > .1 ? '#dc2626' : '#1f2937'); bg.addColorStop(1, P.brake > .1 ? '#7f1d1d' : '#090e1a');
+  ctx.fillStyle = bg; rr(-L.brakeW / 2, -L.pedalH / 2, L.brakeW, L.pedalH, 12); ctx.fill();
+  ctx.strokeStyle = P.brake > .1 ? '#fecaca' : 'rgba(248,113,113,.65)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = 'rgba(226,232,240,.35)'; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-L.brakeW * .24, -L.pedalH * .28 + i * L.pedalH * .18); ctx.lineTo(L.brakeW * .24, -L.pedalH * .28 + i * L.pedalH * .18); ctx.stroke(); }
+  ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .028, 10, 13) + 'px system-ui'; ctx.fillText('BRAKE', 0, L.pedalH * .38);
+  ctx.restore();
+
+  /* GAS Pedal */
+  ctx.save(); ctx.translate(L.gasX + L.gasW / 2, L.pedalY + L.pedalH / 2); ctx.rotate(.02); ctx.scale(1, 1 - P.gas * .035);
   if (P.gas > .08) glow(0, 0, L.gasW * .85, 'rgba(74,222,128,.8)', .35 * P.gas);
   const gg = ctx.createLinearGradient(0, -L.pedalH / 2, 0, L.pedalH / 2);
   gg.addColorStop(0, P.gas > .1 ? '#15803d' : '#1f2937'); gg.addColorStop(1, P.gas > .1 ? '#22c55e' : '#090e1a');
-  ctx.fillStyle = gg; rr(-L.gasW / 2, -L.pedalH / 2, L.gasW, L.pedalH, 16); ctx.fill();
-  ctx.strokeStyle = P.gas > .1 ? '#bbf7d0' : 'rgba(74,222,128,.72)'; ctx.lineWidth = P.gas > .1 ? 3 : 2; ctx.stroke();
+  ctx.fillStyle = gg; rr(-L.gasW / 2, -L.pedalH / 2, L.gasW, L.pedalH, 14); ctx.fill();
+  ctx.strokeStyle = P.gas > .1 ? '#bbf7d0' : 'rgba(74,222,128,.75)'; ctx.lineWidth = P.gas > .1 ? 3 : 2; ctx.stroke();
   ctx.fillStyle = 'rgba(74,222,128,' + (.22 + P.gas * .68) + ')';
-  rr(-L.gasW / 2 + 4, L.pedalH / 2 - L.pedalH * P.gas, L.gasW - 8, Math.max(0, L.pedalH * P.gas - 4), 12); ctx.fill();
-  ctx.strokeStyle = 'rgba(226,232,240,.45)'; ctx.lineWidth = 4;
-  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-L.gasW * .30, -L.pedalH * .32 + i * L.pedalH * .17); ctx.lineTo(L.gasW * .30, -L.pedalH * .32 + i * L.pedalH * .17); ctx.stroke(); }
-  ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .055, 20, 30) + 'px system-ui'; ctx.fillText('GAS', 0, L.pedalH * .42);
-  if (P.gas < .08 && S.time < 9) { ctx.fillStyle = '#bbf7d0'; ctx.font = '900 11px system-ui'; ctx.fillText('HOLD ME', 0, -L.pedalH * .36); }
+  rr(-L.gasW / 2 + 4, L.pedalH / 2 - L.pedalH * P.gas, L.gasW - 8, Math.max(0, L.pedalH * P.gas - 4), 10); ctx.fill();
+  ctx.strokeStyle = 'rgba(226,232,240,.45)'; ctx.lineWidth = 3.5;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-L.gasW * .28, -L.pedalH * .32 + i * L.pedalH * .17); ctx.lineTo(L.gasW * .28, -L.pedalH * .32 + i * L.pedalH * .17); ctx.stroke(); }
+  ctx.fillStyle = '#fff'; ctx.font = '900 ' + clamp(W * .048, 17, 26) + 'px system-ui'; ctx.fillText('GAS', 0, L.pedalH * .40);
+  if (P.gas < .08 && S.time < 9) { ctx.fillStyle = '#bbf7d0'; ctx.font = '900 10px system-ui'; ctx.fillText('HOLD', 0, -L.pedalH * .36); }
   ctx.restore();
 
   if (prompt) { ctx.fillStyle = '#fde68a'; ctx.font = '900 16px system-ui'; ctx.fillText('SHIFT!', cx, L.dashTop - 16); }
@@ -1674,9 +1772,14 @@ function drawTopDownVehicle(imgKey, x, y, angle, w, isHero){
   ctx.drawImage(im, -w / 2, -h / 2, w, h);
   paintSweep(-w / 2, -h / 2, w, h, S.time * .7 + x * .01, isHero ? .38 : .26);
 
-  /* Red taillight glow */
-  glow(-w * .26, h * .46, w * .24, 'rgba(255,48,68,.95)', .34);
-  glow(w * .26, h * .46, w * .24, 'rgba(255,48,68,.95)', .34);
+  /* Taillight glow + bright white reverse backup lights when Hero holds REV */
+  if (isHero && (P.rev > .08 || P.speed < -0.03)) {
+    glow(-w * .26, h * .48, w * .38, 'rgba(255,255,255,.95)', .78);
+    glow(w * .26, h * .48, w * .38, 'rgba(255,255,255,.95)', .78);
+  } else {
+    glow(-w * .26, h * .46, w * .24, 'rgba(255,48,68,.95)', .34);
+    glow(w * .26, h * .46, w * .24, 'rgba(255,48,68,.95)', .34);
+  }
   ctx.restore();
 }
 
@@ -1686,10 +1789,10 @@ function drawDerby(){
   const dbg = artReady('derbyBg');
   ctx.fillStyle = '#050814'; ctx.fillRect(0, 0, W, H);
   if (dbg) {
-    drawCoverImage(dbg, 0, 94, W, L.dashTop - 86, 0, .5);
+    drawCoverImage(dbg, 0, 0, W, L.dashTop + 8, 0, .5);
   }
 
-  /* Persistent wet tire skid marks on the deck */
+  /* Persistent wet tire skid marks in the intersection */
   skids.forEach(sk => {
     ctx.save(); ctx.translate(sk.x, sk.y); ctx.rotate(sk.a + Math.PI / 2);
     ctx.globalAlpha = clamp(sk.t * .14, 0, .35);
@@ -1698,32 +1801,36 @@ function drawDerby(){
     ctx.restore();
   });
 
-  /* Perspective-matched TOP-DOWN Rival Cars + Clear HP & KDU Badges */
+  /* ONLY 1 active TOP-DOWN Rival Car in the intersection at a time (2 cars total with Rich!) */
   D.rivals.forEach(r => {
     if (r.hp <= 0 && r.state !== 'off') return;
     const key = DRIVER_TOP_ART[r.driver.name] || 'rivalShockTop';
-    drawTopDownVehicle(key, r.x, r.y, r.angle, 44, false);
-    drawDriverBadge(r.x, r.y - 54, r.driver, 86, 1 - r.hp / r.maxHp, r.state === 'off');
+    drawTopDownVehicle(key, r.x, r.y, r.angle, 48, false);
+    drawDriverBadge(r.x, r.y - 58, r.driver, 92, 1 - r.hp / r.maxHp, r.state === 'off');
   });
 
   /* Rich's TOP-DOWN Black-on-Black Escalade */
-  drawTopDownVehicle('escTop', D.x, D.y, D.angle, 50, true);
+  drawTopDownVehicle('escTop', D.x, D.y, D.angle, 52, true);
 
-  /* Unmistakable Objective Banner: SMASH RIVALS X / 4 + RAM SPEED INDICATOR */
-  const wrecked = D.rivals.filter(r => r.hp <= 0).length;
-  const speedReady = Math.hypot(D.vx, D.vy) > 95;
+  /* Unmistakable Objective Banner: INTERSECTION SMASH X / 3 | 1v1 DUEL */
+  const speedReady = Math.hypot(D.vx, D.vy) > 90;
+  const isRev = P.rev > .08 || P.speed < -0.03;
   const ruchEl = $('ruch');
   const banY = Math.max(106, (ruchEl ? Math.ceil(ruchEl.getBoundingClientRect().bottom) + 6 : 106));
   ctx.save();
-  const bw = clamp(W * .88, 280, 360), bx = (W - bw) / 2;
-  ctx.fillStyle = 'rgba(2,6,23,.86)'; rr(bx, banY, bw, 28, 999); ctx.fill();
-  ctx.strokeStyle = speedReady ? '#4ade80' : '#fbbf24'; ctx.lineWidth = 1.6; ctx.stroke();
-  ctx.font = '900 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const bw = clamp(W * .90, 286, 366), bx = (W - bw) / 2;
+  ctx.fillStyle = 'rgba(2,6,23,.88)'; rr(bx, banY, bw, 28, 999); ctx.fill();
+  ctx.strokeStyle = isRev ? '#fb923c' : (speedReady ? '#4ade80' : '#fbbf24'); ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.font = '900 11.5px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fde68a';
-  ctx.fillText('SMASH RIVALS: ' + wrecked + ' / 4   |   ' + (speedReady ? 'RAM SPEED READY!' : 'HOLD GAS TO RAM!'), W / 2, banY + 14.5);
+  const statusTxt = D.rivals.length === 0 && D.queue.length > 0
+    ? 'NEXT CHALLENGER INCOMING...'
+    : (isRev ? 'REVERSING TO LINE UP!' : (speedReady ? '1v1 DUEL - RAM READY!' : '1v1 DUEL - GAS / REV'));
+  ctx.fillText('INTERSECTION SMASH: ' + D.smashed + ' / ' + D.totalChallengers + '   |   ' + statusTxt, W / 2, banY + 14.5);
   ctx.restore();
 
   drawRain();
+  drawArrivalBanner();
   drawCockpit();
 }
 
